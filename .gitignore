@@ -1,0 +1,12 @@
+.tfstate*
+.terraform/
+.terraform.lock.hcl
+**lock.hcl
+**.pyc
+**/certs/*
+**/env
+.direnv
+.mcp.json
+kubeconfig
+talosconfig
+.codebase-memory
