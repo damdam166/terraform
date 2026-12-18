@@ -99,13 +99,14 @@ resource "bind9_zone" "reverse_10_10_0" {
     "ns1.local.c4pt41nr3x.xyz" = "10.10.0.4"
   }
 
-  allow_query    = ["lan", "tailscale"]
+  allow_query    = ["lan", "mgmt", "tailscale"]
   allow_transfer = []
   allow_update   = ["ddns"]
   notify         = false
 
   depends_on = [
     bind9_acl.lan,
+    bind9_acl.mgmt,
     bind9_acl.tailscale,
     bind9_acl.ddns,
   ]
