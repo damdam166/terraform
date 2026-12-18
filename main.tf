@@ -196,11 +196,32 @@ module "dns-app01" {
     "gitea.server",
     "registry.server",
   ]
+
+  # prod.c4pt41nr3x.xyz.
+  bind9_zone_prod_a_records = {
+    "cluster-vip"   = "10.20.0.105"
+    "talos-cp1"   = "10.20.0.11"
+    "talos-cp2"   = "10.20.0.12"
+    "talos-cp3"   = "10.20.0.13"
+    "talos-cp4"   = "10.20.0.14"
+    "talos-cp5"   = "10.20.0.15"
+    "talos-cp6"   = "10.20.0.16"
+  }
+
+  # prod.c4pt41nr3x.xyz.
+  bind9_zone_prod_cname_records = []
 }
 
 # ------------------------------------------------------------
 # Talos module.
 # ------------------------------------------------------------
 
+# module "talos" {
+#   source = "./modules/talos"
 
+#   proxmox_api_endpoint = var.proxmox_api_endpoint
+#   proxmox_api_token    = var.proxmox_api_token
+
+#   talos_image_factory_id = "ce4c980550dd2ab1b17bbf2b08801c7eb59418eafe8f279833297925d67c7515"
+# }
 

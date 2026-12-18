@@ -43,4 +43,22 @@ tofu apply -auto-approve -var-file=environment/prod/terraform.auto.tfvars
 
 3. `modules/misc`: for the other VMs like gitea-runners, agents, sandboxes.
 
+## The order is very important
+
+The LXC container that is used for the DNS server needs to be provisioned
+by the related ansible skill from 
+https://gitea.server.local.c4pt41nr3x.xyz/gitops/ansible
+
+```bash
+1. Apply the LXC first.
+tofu apply -auto-approve \
+    -target=module.dns-app01.proxmox_virtual_environment_container.generic-lxc
+    -var-file=environment/prod/terraform.auto.tfvars
+
+2. Then use the Ansible playbook.
+
+3. do whatever.
+tofu apply -auto-approve -var-file=environment/prod/terraform.auto.tfvars
+```
+
 ### EOF

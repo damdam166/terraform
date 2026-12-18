@@ -1,5 +1,5 @@
 # =============================================================================
-# Zone: local.c4pt41nr3x.xyz (LAN view)
+# Zone: mgmt.c4pt41nr3x.xyz (LAN view)
 # =============================================================================
 
 resource "bind9_zone" "mgmt_c4pt41nr3x_xyz_lan" {
@@ -72,7 +72,7 @@ resource "bind9_record" "mgmt_a_records" {
 # -----------------------------------------------------------------------------
 
 resource "bind9_record" "service_cnames_mgmt" {
-  for_each = toset(var.bind9_zone_lan_cname_records)
+  for_each = toset(var.bind9_zone_mgmt_cname_records)
 
   zone    = bind9_zone.mgmt_c4pt41nr3x_xyz_lan.name
   name    = each.key
@@ -106,7 +106,7 @@ resource "bind9_zone" "reverse_10_50_0" {
     "ns1.mgmt.c4pt41nr3x.xyz" = "10.10.0.4"
   }
 
-  allow_query    = ["lan", "tailscale"]
+  allow_query    = ["mgmt", "tailscale"]
   allow_transfer = []
   allow_update   = ["ddns"]
   notify         = false
