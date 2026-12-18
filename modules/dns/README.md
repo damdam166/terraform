@@ -35,7 +35,7 @@ Fuck systemd.
 - The `allow-query` parameter per zone seems not to be taken into account.
 (I can fetch some records of the LAN zone, from the PROD vlan..)
 
-- The `dnssec` is not working:
+- The `dnssec` is not working (using Python3.12 (the example used Python3.11)):
 
 ```bash
 OpenTofu used the selected providers to generate the following execution plan. Resource actions are indicated with the following symbols:
