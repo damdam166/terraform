@@ -152,41 +152,35 @@ module "dns-app01" {
   }
 
   bind9_zone_lan_cname_records = [
-    "frontpage",
-    "music",
-    "movies",
-    "stats",
-    "vaultwarden",
-    "qbittorrent",
-    "kanboard",
-    "overleaf",
-    "libreoffice",
-    "yopass",
-    "plex",
-    "homeassistant",
-    "pingvin",
-    "microbin",
-    "heimdall",
-    "homepage",
-    "wireguard",
-    "flaresolverr",
-    "jackett",
-    "minecraft",
-    "image",
-    "traefik",
-    "navidrome",
-    "blog",
-    "umami",
-    "miniflux",
-    "gitea",
-    "registry",
+    "frontpage.server",
+    "music.server",
+    "movies.server",
+    "stats.server",
+    "vaultwarden.server",
+    "qbittorrent.server",
+    "kanboard.server",
+    "overleaf.server",
+    "libreoffice.server",
+    "yopass.server",
+    "plex.server",
+    "homeassistant.server",
+    "pingvin.server",
+    "microbin.server",
+    "heimdall.server",
+    "homepage.server",
+    "wireguard.server",
+    "flaresolverr.server",
+    "jackett.server",
+    "minecraft.server",
+    "image.server",
+    "traefik.server",
+    "navidrome.server",
+    "blog.server",
+    "umami.server",
+    "miniflux.server",
+    "gitea.server",
+    "registry.server",
   ]
-
-  bind9_zone_tailscale_a_records = {
-    "firewall" = "100.76.148.115"
-    "t480"     = "100.89.40.51"
-    "pixel-4a" = "100.90.79.17"
-  }
 }
 
 # ------------------------------------------------------------

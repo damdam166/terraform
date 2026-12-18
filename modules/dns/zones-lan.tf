@@ -3,8 +3,8 @@
 # =============================================================================
 
 resource "bind9_zone" "local_c4pt41nr3x_xyz_lan" {
-  name    = "local.c4pt41nr3x.xyz"
-  type    = "master"
+  name = "local.c4pt41nr3x.xyz"
+  type = "master"
 
   # SOA record configuration from zone file
   soa_mname   = "local.c4pt41nr3x.xyz"
@@ -21,17 +21,19 @@ resource "bind9_zone" "local_c4pt41nr3x_xyz_lan" {
   ]
 
   ns_addresses = {
-    "ns1.local.c4pt41nr3x.xyz" = "10.10.0.100"
+    "ns1.local.c4pt41nr3x.xyz" = "10.10.0.4"
   }
 
-  allow_query    = ["lan", "tailscale"]
-  allow_transfer = []
-  allow_update   = []
-  notify         = true
+  allow_query            = ["lan", "tailscale"]
+  allow_transfer         = []
+  allow_update           = ["ddns"]
+  delete_file_on_destroy = true
+  notify                 = true
 
   depends_on = [
     bind9_acl.lan,
     bind9_acl.tailscale,
+    bind9_acl.ddns,
   ]
 }
 
@@ -44,7 +46,7 @@ resource "bind9_record" "ns1_lan" {
   name    = "ns1"
   type    = "A"
   ttl     = 3600
-  records = ["10.10.0.100"]
+  records = ["10.10.0.4"]
 }
 
 resource "bind9_record" "server_lan" {
@@ -75,7 +77,7 @@ resource "bind9_record" "service_cnames_lan" {
   zone    = bind9_zone.local_c4pt41nr3x_xyz_lan.name
   name    = each.key
   type    = "CNAME"
-  ttl     = 3600
+  ttl     = 300
   records = ["server.local.c4pt41nr3x.xyz."]
 }
 
@@ -84,8 +86,8 @@ resource "bind9_record" "service_cnames_lan" {
 # -----------------------------------------------------------------------------
 
 resource "bind9_zone" "reverse_10_10_0" {
-  name    = "0.10.10.in-addr.arpa"
-  type    = "master"
+  name = "0.10.10.in-addr.arpa"
+  type = "master"
 
   # SOA record configuration
   soa_mname   = "ns1.local.c4pt41nr3x.xyz"
@@ -106,12 +108,13 @@ resource "bind9_zone" "reverse_10_10_0" {
 
   allow_query    = ["lan", "tailscale"]
   allow_transfer = []
-  allow_update   = []
+  allow_update   = ["ddns"]
   notify         = false
 
   depends_on = [
     bind9_acl.lan,
     bind9_acl.tailscale,
+    bind9_acl.ddns,
   ]
 }
 
@@ -127,10 +130,24 @@ resource "bind9_record" "ptr_ns1_reverse" {
   records = ["ns1.local.c4pt41nr3x.xyz."]
 }
 
-resource "bind9_record" "ptr_server_reverse" {
-  zone    = bind9_zone.reverse_10_10_0.name
-  name    = "100"
-  type    = "PTR"
-  ttl     = 300
-  records = ["server.local.c4pt41nr3x.xyz."]
+# -----------------------------------------------------------------------------
+# DNSSEC
+# -----------------------------------------------------------------------------
+
+resource "bind9_dnssec_key" "ksk" {
+  zone      = bind9_zone.local_c4pt41nr3x_xyz_lan.name
+  key_type  = "KSK"
+  algorithm = 13 # ECDSAP256SHA256
+  ttl       = 3600
+}
+
+# Generate ZSK (Zone Signing Key)
+resource "bind9_dnssec_key" "zsk" {
+  zone      = bind9_zone.local_c4pt41nr3x_xyz_lan.name
+  key_type  = "ZSK"
+  algorithm = 13 # ECDSAP256SHA256
+  ttl       = 300
+  sign_zone = true
+
+  depends_on = [bind9_dnssec_key.ksk]
 }

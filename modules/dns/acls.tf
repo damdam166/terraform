@@ -2,6 +2,14 @@
 # Access Control Lists (ACLs)
 # =============================================================================
 
+# TSIG key for dynamic DNS updates (used by bind9 provider API)
+resource "bind9_acl" "ddns" {
+  name = "ddns"
+  entries = [
+    "key \"ddns-key\"",
+  ]
+  comment = "Dynamic DNS update key"
+}
 resource "bind9_acl" "lan" {
   name = "lan"
   entries = [
