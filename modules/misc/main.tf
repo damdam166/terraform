@@ -15,7 +15,7 @@ provider "proxmox" {
 
   ssh {
     agent    = false
-    username = "root"
+    username = var.proxmox_ssh_username
   }
 }
 

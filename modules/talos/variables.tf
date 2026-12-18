@@ -15,11 +15,56 @@ variable "proxmox_api_token" {
   default   = "opentofu@pam!provider=your-api-token-secret"
 }
 
+variable "proxmox_ssh_username" { type = string }
+variable "proxmox_ssh_private_key_file" { type = string }
+
 # ---------------------------------------------------------------------------
 # Talos.
 # ---------------------------------------------------------------------------
 
 # https://factory.talos.dev/?target=cloud&version=1.14.8&arch=amd64&platform=nocloud
 #   with `qemu-guest-agent`
+variable "talos_version" { type = string }
 variable "talos_image_factory_id" { type = string }
+
+variable "talos_image_target_disk" { type = string }
+variable "talos_image_target_node_name" { type = string }
+
+# ---------------------------------------------------------------------------
+# VM Creation.
+# ---------------------------------------------------------------------------
+
+variable "nodes" {
+  description = "List of nodes and their configurations."
+  type = list(object({
+    vm_vm_name = string
+    vm_node_name = string
+    vm_vm_id = number
+    vm_tags = list(string)
+
+    vm_on_boot = bool
+    vm_stop_on_destroy = bool
+
+    vm_cpu_cores = number
+    vm_cpu_type = string
+
+    vm_memory_dedicated = number
+
+    vm_disk_datastore_id = string
+    vm_disk_interface = string
+    vm_disk_size = number
+
+    vm_network_bridge = string
+    vm_network_vlan_tag = number
+
+    vm_agent_enabled = bool
+    vm_agent_timeout = string
+
+    vm_ipv4_address = string
+    vm_ip_gateway = string
+  }))
+}
+
+# variable "initialization_user_account_username" { type = string }
+# variable "initialization_user_account_keys" { type = list(string) }
 

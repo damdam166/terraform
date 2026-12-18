@@ -23,6 +23,11 @@ variable "proxmox_api_token" {
   default   = "opentofu@pam!provider=your-api-token-secret"
 }
 
+variable "proxmox_ssh_username" { type = string }
+variable "proxmox_ssh_private_key_file" { type = string }
+variable "initialization_user_account_username" { type = string }
+variable "initialization_user_account_keys" { type = list(string) }
+
 # ------------------------------------------------------------
 # Bind9.
 # ------------------------------------------------------------

@@ -4,10 +4,13 @@
 # ------------------------------------------------------------
 
 variable "proxmox_api_endpoint" { type = string }
+
 variable "proxmox_api_token" {
   type      = string
   sensitive = true
 }
+
+variable "proxmox_ssh_username" { type = string }
 
 # ------------------------------------------------------------
 # a VM resource (cloning).

@@ -8,6 +8,7 @@ module "sandbox-1" {
 
   proxmox_api_endpoint = var.proxmox_api_endpoint
   proxmox_api_token    = var.proxmox_api_token
+  proxmox_ssh_username = var.proxmox_ssh_username
 
   vm_vm_name           = "sandbox-1"
   vm_node_name         = "pve-01"
@@ -35,6 +36,7 @@ module "agent-1" {
 
   proxmox_api_endpoint = var.proxmox_api_endpoint
   proxmox_api_token    = var.proxmox_api_token
+  proxmox_ssh_username = var.proxmox_ssh_username
 
   vm_vm_name           = "agent-1"
   vm_node_name         = "pve-03"
@@ -62,6 +64,7 @@ module "gitea-runner-1" {
 
   proxmox_api_endpoint = var.proxmox_api_endpoint
   proxmox_api_token    = var.proxmox_api_token
+  proxmox_ssh_username = var.proxmox_ssh_username
 
   vm_vm_name           = "gitea-runner-1"
   vm_node_name         = "pve-04"
@@ -89,6 +92,7 @@ module "gitea-runner-2" {
 
   proxmox_api_endpoint = var.proxmox_api_endpoint
   proxmox_api_token    = var.proxmox_api_token
+  proxmox_ssh_username = var.proxmox_ssh_username
 
   vm_vm_name           = "gitea-runner-2"
   vm_node_name         = "pve-04"
@@ -138,7 +142,7 @@ module "dns-app01" {
   lxc_hostname               = "dns-01"
   lxc_ipv4_address           = "10.10.0.4/16"
   lxc_ip_gateway             = "10.10.0.1"
-  lxc_user_account_keys      = ["ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFPIRzqRctBrxxAFTVOz3Uh4jR3S83ge5npaU84gVf6P"]
+  lxc_user_account_keys      = var.initialization_user_account_keys
   lxc_unprivileged           = true
   lxc_features_nesting       = true
 
@@ -216,12 +220,148 @@ module "dns-app01" {
 # Talos module.
 # ------------------------------------------------------------
 
-# module "talos" {
-#   source = "./modules/talos"
+module "talos" {
+  source = "./modules/talos"
 
-#   proxmox_api_endpoint = var.proxmox_api_endpoint
-#   proxmox_api_token    = var.proxmox_api_token
+  proxmox_api_endpoint = var.proxmox_api_endpoint
+  proxmox_api_token    = var.proxmox_api_token
+  proxmox_ssh_username = var.proxmox_ssh_username
+  proxmox_ssh_private_key_file = var.proxmox_ssh_private_key_file
 
-#   talos_image_factory_id = "ce4c980550dd2ab1b17bbf2b08801c7eb59418eafe8f279833297925d67c7515"
-# }
+  talos_version          = "1.14.8"
+  talos_image_factory_id = "ce4c980550dd2ab1b17bbf2b08801c7eb59418eafe8f279833297925d67c7515"
+  talos_image_target_disk = "data2"
+  talos_image_target_node_name = "pve-01"
+
+  # initialization_user_account_username = var.initialization_user_account_username
+  # initialization_user_account_keys = var.initialization_user_account_keys
+
+  nodes = [
+    {
+      vm_vm_name           = "talos-cp1"
+      vm_node_name         = "pve-01"
+      vm_vm_id             = 1111
+      vm_tags = ["talos","cloud","amd64","1.14.18"]
+      vm_on_boot = true
+      vm_stop_on_destroy = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-01-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 20
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.20.0.11/16"
+      vm_ip_gateway        = "10.20.0.1"
+    },
+
+    {
+      vm_vm_name           = "talos-cp2"
+      vm_node_name         = "pve-01"
+      vm_vm_id             = 1112
+      vm_tags = ["talos","cloud","amd64","1.14.18"]
+      vm_on_boot = true
+      vm_stop_on_destroy = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-01-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 20
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.20.0.12/16"
+      vm_ip_gateway        = "10.20.0.1"
+    },
+
+    {
+      vm_vm_name           = "talos-cp3"
+      vm_node_name         = "pve-01"
+      vm_vm_id             = 1113
+      vm_tags = ["talos","cloud","amd64","1.14.18"]
+      vm_on_boot = true
+      vm_stop_on_destroy = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-01-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 20
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.20.0.13/16"
+      vm_ip_gateway        = "10.20.0.1"
+    },
+
+    {
+      vm_vm_name           = "talos-cp4"
+      vm_node_name         = "pve-02"
+      vm_vm_id             = 1114
+      vm_tags = ["talos","cloud","amd64","1.14.18"]
+      vm_on_boot = true
+      vm_stop_on_destroy = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-02-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 20
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.20.0.14/16"
+      vm_ip_gateway        = "10.20.0.1"
+    },
+
+    {
+      vm_vm_name           = "talos-cp5"
+      vm_node_name         = "pve-02"
+      vm_vm_id             = 1115
+      vm_tags = ["talos","cloud","amd64","1.14.18"]
+      vm_on_boot = true
+      vm_stop_on_destroy = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-02-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 20
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.20.0.15/16"
+      vm_ip_gateway        = "10.20.0.1"
+    },
+
+    {
+      vm_vm_name           = "talos-cp6"
+      vm_node_name         = "pve-02"
+      vm_vm_id             = 1116
+      vm_tags = ["talos","cloud","amd64","1.14.18"]
+      vm_on_boot = true
+      vm_stop_on_destroy = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-02-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 20
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.20.0.16/16"
+      vm_ip_gateway        = "10.20.0.1"
+    },
+  ]
+}
 
