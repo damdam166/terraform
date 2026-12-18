@@ -25,51 +25,53 @@ provider "proxmox" {
 # ------------------------------------------------------------
 
 resource "proxmox_virtual_environment_vm" "generic-vm" {
-  name      = var.vm_vm_name
-  node_name = var.vm_node_name
-  vm_id     = var.vm_vm_id
+  for_each = { for node in var.nodes : node.vm_vm_name => node }
+
+  name      = each.value.vm_vm_name
+  node_name = each.value.vm_node_name
+  vm_id     = each.value.vm_vm_id
 
   clone {
-    vm_id = var.vm_template_vm_id
-    full  = var.vm_clone_full
+    vm_id = each.value.vm_template_vm_id
+    full  = each.value.vm_clone_full
   }
 
   cpu {
-    cores = var.vm_cpu_cores
-    type  = var.vm_cpu_type
+    cores = each.value.vm_cpu_cores
+    type  = each.value.vm_cpu_type
   }
 
   memory {
-    dedicated = var.vm_memory_dedicated
+    dedicated = each.value.vm_memory_dedicated
   }
 
   disk {
-    datastore_id = var.vm_disk_datastore_id
-    interface    = var.vm_disk_interface
-    size         = var.vm_disk_size
+    datastore_id = each.value.vm_disk_datastore_id
+    interface    = each.value.vm_disk_interface
+    size         = each.value.vm_disk_size
   }
 
   network_device {
-    bridge  = var.vm_network_bridge
-    vlan_id = var.vm_network_vlan_tag
+    bridge  = each.value.vm_network_bridge
+    vlan_id = each.value.vm_network_vlan_tag
   }
 
   agent {
-    enabled = var.vm_agent_enabled
-    timeout = var.vm_agent_timeout
+    enabled = each.value.vm_agent_enabled
+    timeout = each.value.vm_agent_timeout
   }
 
   initialization {
     ip_config {
       ipv4 {
-        address = var.vm_ipv4_address
-        gateway = var.vm_ip_gateway
+        address = each.value.vm_ipv4_address
+        gateway = each.value.vm_ip_gateway
       }
     }
 
     # user_account {
-    #   username = var.vm_user_account_username
-    #   keys     = var.vm_user_account_keys
+    #   username = each.value.vm_user_account_username
+    #   keys     = each.value.vm_user_account_keys
     # }
   }
 }

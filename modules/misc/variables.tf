@@ -16,33 +16,38 @@ variable "proxmox_ssh_username" { type = string }
 # a VM resource (cloning).
 # ------------------------------------------------------------
 
-variable "vm_vm_name" { type = string }
-variable "vm_node_name" { type = string }
-variable "vm_vm_id" { type = number }
+variable "nodes" {
+  description = "List of nodes and their configurations."
+  type = list(object({
+    vm_vm_name   = string
+    vm_node_name = string
+    vm_vm_id     = number
 
-variable "vm_template_vm_id" { type = number }
-variable "vm_clone_full" { type = bool }
+    vm_template_vm_id = string
+    vm_clone_full     = string
 
-variable "vm_cpu_cores" { type = number }
-variable "vm_cpu_type" { type = string }
+    vm_cpu_cores = number
+    vm_cpu_type  = string
 
-variable "vm_memory_dedicated" { type = number }
+    vm_memory_dedicated = number
 
-variable "vm_disk_datastore_id" { type = string }
-variable "vm_disk_interface" { type = string }
-variable "vm_disk_size" { type = number }
+    vm_disk_datastore_id = string
+    vm_disk_interface    = string
+    vm_disk_size         = number
 
-variable "vm_network_bridge" { type = string }
-variable "vm_network_vlan_tag" { type = number }
+    vm_network_bridge   = string
+    vm_network_vlan_tag = number
 
-variable "vm_agent_enabled" { type = bool }
-variable "vm_agent_timeout" { type = string }
+    vm_agent_enabled = bool
+    vm_agent_timeout = string
 
-variable "vm_ipv4_address" { type = string }
-variable "vm_ip_gateway" { type = string }
+    vm_ipv4_address = string
+    vm_ip_gateway   = string
 
-# variable "vm_user_account_username" { type = string }
-# variable "vm_user_account_keys" { type = list(string) }
+    # vm_user_account_username = string
+    # vm_user_account_keys = list(string)
+  }))
+}
 
 # ------------------------------------------------------------
 # Just in case if someday I need an LXC container.

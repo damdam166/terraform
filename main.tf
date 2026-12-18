@@ -10,109 +10,95 @@ module "sandbox-1" {
   proxmox_api_token    = var.proxmox_api_token
   proxmox_ssh_username = var.proxmox_ssh_username
 
-  vm_vm_name           = "sandbox-1"
-  vm_node_name         = "pve-01"
-  vm_vm_id             = 411
-  vm_template_vm_id    = 410
-  vm_clone_full        = true
-  vm_cpu_cores         = 2
-  vm_cpu_type          = "x86-64-v2-AES"
-  vm_memory_dedicated  = 8096
-  vm_disk_datastore_id = "pve-01-main-zfs"
-  vm_disk_interface    = "virtio0"
-  vm_disk_size         = 10
-  vm_network_bridge    = "vmbr0"
-  vm_network_vlan_tag  = 10
-  vm_agent_enabled     = true
-  vm_agent_timeout     = "10m"
-  vm_ipv4_address      = "10.10.0.11/16"
-  vm_ip_gateway        = "10.10.0.1"
-  # vm_user_account_username = "admin"
-  # vm_user_account_keys     = []
-}
+  nodes = [
+    {
+      vm_vm_name           = "sandbox-1"
+      vm_node_name         = "pve-01"
+      vm_vm_id             = 411
+      vm_template_vm_id    = 410
+      vm_clone_full        = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 8096
+      vm_disk_datastore_id = "pve-01-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 10
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 10
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.10.0.11/16"
+      vm_ip_gateway        = "10.10.0.1"
+      # vm_user_account_username = "admin"
+      # vm_user_account_keys     = []
+    },
 
-module "agent-1" {
-  source = "./modules/misc"
+    {
+      vm_vm_name           = "agent-1"
+      vm_node_name         = "pve-03"
+      vm_vm_id             = 491
+      vm_template_vm_id    = 490
+      vm_clone_full        = true
+      vm_cpu_cores         = 2
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 4096
+      vm_disk_datastore_id = "pve-03-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 20
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 10
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.10.0.91/16"
+      vm_ip_gateway        = "10.10.0.1"
+      # vm_user_account_username = "admin"
+      # vm_user_account_keys     = []
+    },
 
-  proxmox_api_endpoint = var.proxmox_api_endpoint
-  proxmox_api_token    = var.proxmox_api_token
-  proxmox_ssh_username = var.proxmox_ssh_username
+    {
+      vm_vm_name           = "gitea-runner-1"
+      vm_node_name         = "pve-04"
+      vm_vm_id             = 481
+      vm_template_vm_id    = 480
+      vm_clone_full        = true
+      vm_cpu_cores         = 4
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 8096
+      vm_disk_datastore_id = "pve-04-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 60
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 10
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.10.0.81/16"
+      vm_ip_gateway        = "10.10.0.1"
+      # vm_user_account_username = "admin"
+      # vm_user_account_keys     = []
+    },
 
-  vm_vm_name           = "agent-1"
-  vm_node_name         = "pve-03"
-  vm_vm_id             = 491
-  vm_template_vm_id    = 490
-  vm_clone_full        = true
-  vm_cpu_cores         = 2
-  vm_cpu_type          = "x86-64-v2-AES"
-  vm_memory_dedicated  = 4096
-  vm_disk_datastore_id = "pve-03-main-zfs"
-  vm_disk_interface    = "virtio0"
-  vm_disk_size         = 20
-  vm_network_bridge    = "vmbr0"
-  vm_network_vlan_tag  = 10
-  vm_agent_enabled     = true
-  vm_agent_timeout     = "10m"
-  vm_ipv4_address      = "10.10.0.91/16"
-  vm_ip_gateway        = "10.10.0.1"
-  # vm_user_account_username = "admin"
-  # vm_user_account_keys     = []
-}
-
-module "gitea-runner-1" {
-  source = "./modules/misc"
-
-  proxmox_api_endpoint = var.proxmox_api_endpoint
-  proxmox_api_token    = var.proxmox_api_token
-  proxmox_ssh_username = var.proxmox_ssh_username
-
-  vm_vm_name           = "gitea-runner-1"
-  vm_node_name         = "pve-04"
-  vm_vm_id             = 481
-  vm_template_vm_id    = 480
-  vm_clone_full        = true
-  vm_cpu_cores         = 4
-  vm_cpu_type          = "x86-64-v2-AES"
-  vm_memory_dedicated  = 8096
-  vm_disk_datastore_id = "pve-04-main-zfs"
-  vm_disk_interface    = "virtio0"
-  vm_disk_size         = 60
-  vm_network_bridge    = "vmbr0"
-  vm_network_vlan_tag  = 10
-  vm_agent_enabled     = true
-  vm_agent_timeout     = "10m"
-  vm_ipv4_address      = "10.10.0.81/16"
-  vm_ip_gateway        = "10.10.0.1"
-  # vm_user_account_username = "admin"
-  # vm_user_account_keys     = []
-}
-
-module "gitea-runner-2" {
-  source = "./modules/misc"
-
-  proxmox_api_endpoint = var.proxmox_api_endpoint
-  proxmox_api_token    = var.proxmox_api_token
-  proxmox_ssh_username = var.proxmox_ssh_username
-
-  vm_vm_name           = "gitea-runner-2"
-  vm_node_name         = "pve-04"
-  vm_vm_id             = 482
-  vm_template_vm_id    = 480
-  vm_clone_full        = true
-  vm_cpu_cores         = 4
-  vm_cpu_type          = "x86-64-v2-AES"
-  vm_memory_dedicated  = 8096
-  vm_disk_datastore_id = "pve-04-main-zfs"
-  vm_disk_interface    = "virtio0"
-  vm_disk_size         = 60
-  vm_network_bridge    = "vmbr0"
-  vm_network_vlan_tag  = 10
-  vm_agent_enabled     = true
-  vm_agent_timeout     = "10m"
-  vm_ipv4_address      = "10.10.0.82/16"
-  vm_ip_gateway        = "10.10.0.1"
-  # vm_user_account_username = "admin"
-  # vm_user_account_keys     = []
+    {
+      vm_vm_name           = "gitea-runner-2"
+      vm_node_name         = "pve-04"
+      vm_vm_id             = 482
+      vm_template_vm_id    = 480
+      vm_clone_full        = true
+      vm_cpu_cores         = 4
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 8096
+      vm_disk_datastore_id = "pve-04-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 60
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 10
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.10.0.82/16"
+      vm_ip_gateway        = "10.10.0.1"
+      # vm_user_account_username = "admin"
+      # vm_user_account_keys     = []
+    },
+  ]
 }
 
 # ------------------------------------------------------------
