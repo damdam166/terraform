@@ -157,13 +157,12 @@ module "dns-app01" {
 
   # local.c4pt41nr3x.xyz.
   bind9_zone_lan_a_records = {
-    "agent-1"        = "10.10.0.91"
+    "dns-01"         = "10.10.0.4"
+    "server"         = "10.10.0.100"
+    "sandbox-1"      = "10.10.0.11"
     "gitea-runner-1" = "10.10.0.81"
     "gitea-runner-2" = "10.10.0.82"
-    "sandbox-1"      = "10.10.0.11"
-    "dns-01"         = "10.10.0.4"
-    # "server"         = "10.10.0.100" # because of CNAMES,
-    # it is defined in the module.
+    "agent-1"        = "10.10.0.91"
   }
 
   # local.c4pt41nr3x.xyz.

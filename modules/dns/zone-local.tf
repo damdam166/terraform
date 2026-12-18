@@ -50,14 +50,6 @@ resource "bind9_record" "ns1_lan" {
   records = ["10.10.0.4"]
 }
 
-resource "bind9_record" "server_lan" {
-  zone    = bind9_zone.local_c4pt41nr3x_xyz_lan.name
-  name    = "server"
-  type    = "A"
-  ttl     = 3600
-  records = ["10.10.0.100"]
-}
-
 resource "bind9_record" "lan_a_records" {
   for_each = var.bind9_zone_lan_a_records
 
