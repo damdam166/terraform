@@ -134,20 +134,20 @@ resource "bind9_record" "ptr_ns1_reverse" {
 # DNSSEC
 # -----------------------------------------------------------------------------
 
-resource "bind9_dnssec_key" "ksk" {
-  zone      = bind9_zone.local_c4pt41nr3x_xyz_lan.name
-  key_type  = "KSK"
-  algorithm = 13 # ECDSAP256SHA256
-  ttl       = 3600
-}
+# resource "bind9_dnssec_key" "ksk" {
+#   zone      = bind9_zone.local_c4pt41nr3x_xyz_lan.name
+#   key_type  = "KSK"
+#   algorithm = 13 # ECDSAP256SHA256
+#   ttl       = 3600
+# }
 
-# Generate ZSK (Zone Signing Key)
-resource "bind9_dnssec_key" "zsk" {
-  zone      = bind9_zone.local_c4pt41nr3x_xyz_lan.name
-  key_type  = "ZSK"
-  algorithm = 13 # ECDSAP256SHA256
-  ttl       = 300
-  sign_zone = true
+# # Generate ZSK (Zone Signing Key)
+# resource "bind9_dnssec_key" "zsk" {
+#   zone      = bind9_zone.local_c4pt41nr3x_xyz_lan.name
+#   key_type  = "ZSK"
+#   algorithm = 13 # ECDSAP256SHA256
+#   ttl       = 300
+#   sign_zone = true
 
-  depends_on = [bind9_dnssec_key.ksk]
-}
+#   depends_on = [bind9_dnssec_key.ksk]
+# }
