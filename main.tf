@@ -142,15 +142,31 @@ module "dns-app01" {
   lxc_unprivileged           = true
   lxc_features_nesting       = true
 
+  # mgmt.c4pt41nr3x.xyz.
+  bind9_zone_mgmt_a_records = {
+    "firewall" = "10.50.0.1"
+    "server"   = "10.50.0.100"
+    "pve-01"   = "10.50.0.101"
+    "pve-02"   = "10.50.0.102"
+    "pve-03"   = "10.50.0.103"
+    "pve-04"   = "10.50.0.104"
+  }
+
+  # mgmt.c4pt41nr3x.xyz.
+  bind9_zone_mgmt_cname_records = []
+
+  # local.c4pt41nr3x.xyz.
   bind9_zone_lan_a_records = {
-    "server"         = "10.10.0.100"
     "agent-1"        = "10.10.0.91"
     "gitea-runner-1" = "10.10.0.81"
     "gitea-runner-2" = "10.10.0.82"
     "sandbox-1"      = "10.10.0.11"
     "dns-01"         = "10.10.0.4"
+    # "server"         = "10.10.0.100" # because of CNAMES,
+    # it is defined in the module.
   }
 
+  # local.c4pt41nr3x.xyz.
   bind9_zone_lan_cname_records = [
     "frontpage.server",
     "music.server",

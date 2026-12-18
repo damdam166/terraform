@@ -10,6 +10,7 @@ resource "bind9_acl" "ddns" {
   ]
   comment = "Dynamic DNS update key"
 }
+
 resource "bind9_acl" "lan" {
   name = "lan"
   entries = [
@@ -17,6 +18,24 @@ resource "bind9_acl" "lan" {
     "127.0.0.1",
   ]
   comment = "Local LAN networks"
+}
+
+resource "bind9_acl" "prod" {
+  name = "prod"
+  entries = [
+    "10.20.0.0/16",
+    "127.0.0.1",
+  ]
+  comment = "Local PROD networks"
+}
+
+resource "bind9_acl" "mgmt" {
+  name = "mgmt"
+  entries = [
+    "10.50.0.0/16",
+    "127.0.0.1",
+  ]
+  comment = "Local MGMT networks"
 }
 
 resource "bind9_acl" "tailscale" {

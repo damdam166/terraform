@@ -10,21 +10,9 @@ output "lan_zone_name" {
   value       = bind9_zone.local_c4pt41nr3x_xyz_lan.name
 }
 
-output "reverse_zone_name" {
-  description = "Reverse DNS zone name (10.10.0.0/24)"
-  value       = bind9_zone.reverse_10_10_0.name
-}
-
-# -----------------------------------------------------------------------------
-# A Record outputs
-# -----------------------------------------------------------------------------
-
-output "lan_a_records" {
-  description = "A records in LAN zone"
-  value = {
-    ns1    = bind9_record.ns1_lan.records
-    server = bind9_record.server_lan.records
-  }
+output "mgmt_zone_name" {
+  description = "MGMT zone name"
+  value       = bind9_zone.mgmt_c4pt41nr3x_xyz_lan.name
 }
 
 # -----------------------------------------------------------------------------

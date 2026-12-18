@@ -23,6 +23,9 @@ variable "bind9_api_key" {
 variable "bind9_zone_lan_a_records" { type = map(string) }
 variable "bind9_zone_lan_cname_records" { type = list(string) }
 
+variable "bind9_zone_mgmt_a_records" { type = map(string) }
+variable "bind9_zone_mgmt_cname_records" { type = list(string) }
+
 # ------------------------------------------------------------
 # An LXC for hosting the bind9-api service.
 # ------------------------------------------------------------

@@ -24,7 +24,7 @@ resource "bind9_zone" "local_c4pt41nr3x_xyz_lan" {
     "ns1.local.c4pt41nr3x.xyz" = "10.10.0.4"
   }
 
-  allow_query            = ["lan", "tailscale"]
+  allow_query            = ["lan", "mgmt", "tailscale"]
   allow_transfer         = []
   allow_update           = ["ddns"]
   delete_file_on_destroy = true
@@ -32,6 +32,7 @@ resource "bind9_zone" "local_c4pt41nr3x_xyz_lan" {
 
   depends_on = [
     bind9_acl.lan,
+    bind9_acl.mgmt,
     bind9_acl.tailscale,
     bind9_acl.ddns,
   ]
@@ -53,7 +54,7 @@ resource "bind9_record" "server_lan" {
   zone    = bind9_zone.local_c4pt41nr3x_xyz_lan.name
   name    = "server"
   type    = "A"
-  ttl     = 300
+  ttl     = 3600
   records = ["10.10.0.100"]
 }
 
@@ -63,7 +64,7 @@ resource "bind9_record" "lan_a_records" {
   zone    = bind9_zone.local_c4pt41nr3x_xyz_lan.name
   name    = each.key
   type    = "A"
-  ttl     = 300
+  ttl     = 3600
   records = [each.value]
 }
 
@@ -103,7 +104,7 @@ resource "bind9_zone" "reverse_10_10_0" {
   ]
 
   ns_addresses = {
-    "ns1.local.c4pt41nr3x.xyz" = "10.10.0.100"
+    "ns1.local.c4pt41nr3x.xyz" = "10.10.0.4"
   }
 
   allow_query    = ["lan", "tailscale"]
@@ -122,7 +123,7 @@ resource "bind9_zone" "reverse_10_10_0" {
 # PTR Records - Reverse zone
 # -----------------------------------------------------------------------------
 
-resource "bind9_record" "ptr_ns1_reverse" {
+resource "bind9_record" "ptr_ns1_reverse_lan" {
   zone    = bind9_zone.reverse_10_10_0.name
   name    = "100"
   type    = "PTR"
