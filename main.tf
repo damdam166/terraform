@@ -3,7 +3,7 @@
 # Misc module.
 # ------------------------------------------------------------
 
-module "sandbox-1" {
+module "misc" {
   source = "./modules/misc"
 
   proxmox_api_endpoint = var.proxmox_api_endpoint
