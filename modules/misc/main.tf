@@ -1,14 +1,9 @@
 # modules/misc/main.tf
-# ------------------------------------------------------------
-# Misc VMs (agents, gitea‑runners, sandboxes) via bpg/proxmox
-# Uses proxmox_virtual_environment_vm (legacy VM resource).
-# ------------------------------------------------------------
-
 terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      version = "~> 0.111" # keep in sync with root versions.tf
+      version = "~> 0.111"
     }
   }
 }
@@ -24,52 +19,57 @@ provider "proxmox" {
   }
 }
 
-resource "proxmox_virtual_environment_vm" "generic" {
-  name      = var.vm_name
-  node_name = var.node_name
-  vm_id     = var.vm_id
+# ------------------------------------------------------------
+# Misc VMs (agents, gitea‑runners, sandboxes) via bpg/proxmox
+# Uses proxmox_virtual_environment_vm (legacy VM resource).
+# ------------------------------------------------------------
+
+resource "proxmox_virtual_environment_vm" "generic-vm" {
+  name      = var.vm_vm_name
+  node_name = var.vm_node_name
+  vm_id     = var.vm_vm_id
 
   clone {
-    vm_id = var.template_vm_id
-    full  = var.clone_full
+    vm_id = var.vm_template_vm_id
+    full  = var.vm_clone_full
   }
 
   cpu {
-    cores = var.cpu_cores
-    type  = var.cpu_type
+    cores = var.vm_cpu_cores
+    type  = var.vm_cpu_type
   }
 
   memory {
-    dedicated = var.memory_dedicated
+    dedicated = var.vm_memory_dedicated
   }
 
   disk {
-    datastore_id = var.disk_datastore_id
-    interface    = var.disk_interface
-    size         = var.disk_size
+    datastore_id = var.vm_disk_datastore_id
+    interface    = var.vm_disk_interface
+    size         = var.vm_disk_size
   }
 
   network_device {
-    bridge = var.network_bridge
-    vlan_id = var.network_vlan_tag
+    bridge  = var.vm_network_bridge
+    vlan_id = var.vm_network_vlan_tag
   }
 
   agent {
-    enabled = var.agent_enabled
-    timeout = var.agent_timeout
+    enabled = var.vm_agent_enabled
+    timeout = var.vm_agent_timeout
   }
 
   initialization {
     ip_config {
       ipv4 {
-        address = var.ipv4_address
-        gateway = var.ip_gateway
+        address = var.vm_ipv4_address
+        gateway = var.vm_ip_gateway
       }
     }
 
     # user_account {
-    #   username = var.user_account_username
-    #   keys     = var.user_account_keys
+    #   username = var.vm_user_account_username
+    #   keys     = var.vm_user_account_keys
     # }
   }
 }

@@ -1,3 +1,5 @@
-backend_state_encryption_passphrase="changeme"
-proxmox_api_endpoint="https://pve-01.mgmt.c4pt41nr3x.xyz:8006/"
-proxmox_api_token="opentofu@pam!provider=changeme"
+backend_state_encryption_passphrase = "changeme"
+proxmox_api_endpoint                = "https://pve-01.mgmt.c4pt41nr3x.xyz:8006/"
+proxmox_api_token                   = "opentofu@pam!provider=changeme"
+bind9_endpoint =      "https://10.10.0.4:443"
+bind9_api_key = "CHANGEME"

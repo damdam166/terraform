@@ -31,6 +31,8 @@ Then, don't forget to import the environment file:
 ```bash
 cd terraform/
 tofu init -var-file=environment/prod/terraform.auto.tfvars -auto-approve
+tofu plan -var-file=environment/prod/terraform.auto.tfvars
+tofu apply -auto-approve -var-file=environment/prod/terraform.auto.tfvars
 ```
 
 ## Modules description

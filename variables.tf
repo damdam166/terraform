@@ -23,3 +23,14 @@ variable "proxmox_api_token" {
   default   = "opentofu@pam!provider=your-api-token-secret"
 }
 
+# ------------------------------------------------------------
+# Bind9.
+# ------------------------------------------------------------
+
+variable "bind9_endpoint" { type = string }
+
+variable "bind9_api_key" {
+  type        = string
+  sensitive   = true
+}
+
