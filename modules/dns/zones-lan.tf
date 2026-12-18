@@ -3,9 +3,8 @@
 # =============================================================================
 
 resource "bind9_zone" "local_c4pt41nr3x_xyz_lan" {
-  name        = "local.c4pt41nr3x.xyz"
-  type        = "master"
-  comment     = "LAN zone"
+  name    = "local.c4pt41nr3x.xyz"
+  type    = "master"
 
   # SOA record configuration from zone file
   soa_mname   = "local.c4pt41nr3x.xyz"
@@ -57,7 +56,7 @@ resource "bind9_record" "server_lan" {
 }
 
 resource "bind9_record" "lan_a_records" {
-  for_each = var.lan_a_records
+  for_each = var.bind9_zone_lan_a_records
 
   zone    = bind9_zone.local_c4pt41nr3x_xyz_lan.name
   name    = each.key
@@ -71,7 +70,7 @@ resource "bind9_record" "lan_a_records" {
 # -----------------------------------------------------------------------------
 
 resource "bind9_record" "service_cnames_lan" {
-  for_each = toset(var.lan_cnames)
+  for_each = toset(var.bind9_zone_lan_cname_records)
 
   zone    = bind9_zone.local_c4pt41nr3x_xyz_lan.name
   name    = each.key
@@ -85,9 +84,8 @@ resource "bind9_record" "service_cnames_lan" {
 # -----------------------------------------------------------------------------
 
 resource "bind9_zone" "reverse_10_10_0" {
-  name        = "0.10.10.in-addr.arpa"
-  type        = "master"
-  comment     = "Reverse zone for 10.10.0.0/24"
+  name    = "0.10.10.in-addr.arpa"
+  type    = "master"
 
   # SOA record configuration
   soa_mname   = "ns1.local.c4pt41nr3x.xyz"

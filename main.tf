@@ -122,7 +122,7 @@ module "dns-app01" {
   proxmox_api_token    = var.proxmox_api_token
 
   bind9_endpoint = var.bind9_endpoint
-  bind9_api_key = var.bind9_api_key
+  bind9_api_key  = var.bind9_api_key
 
   lxc_node_name              = "pve-01"
   lxc_vm_id                  = 8101
@@ -142,16 +142,16 @@ module "dns-app01" {
   lxc_unprivileged           = true
   lxc_features_nesting       = true
 
-  lan_a_records = {
-    "server" = "10.10.0.100"
-    "agent-1"      = "10.10.0.91"
+  bind9_zone_lan_a_records = {
+    "server"         = "10.10.0.100"
+    "agent-1"        = "10.10.0.91"
     "gitea-runner-1" = "10.10.0.81"
     "gitea-runner-2" = "10.10.0.82"
-    "sandbox-1"    = "10.10.0.11"
-    "dns-01"       = "10.10.0.4"
+    "sandbox-1"      = "10.10.0.11"
+    "dns-01"         = "10.10.0.4"
   }
 
-  lan_cnames = [
+  bind9_zone_lan_cname_records = [
     "frontpage",
     "music",
     "movies",
@@ -182,7 +182,7 @@ module "dns-app01" {
     "registry",
   ]
 
-  tailscale_a_records = {
+  bind9_zone_tailscale_a_records = {
     "firewall" = "100.76.148.115"
     "t480"     = "100.89.40.51"
     "pixel-4a" = "100.90.79.17"

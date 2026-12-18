@@ -3,9 +3,8 @@
 # =============================================================================
 
 resource "bind9_zone" "local_c4pt41nr3x_xyz_tailscale" {
-  name        = "local.c4pt41nr3x.xyz"
-  type        = "master"
-  comment     = "Tailscale zone - served to Tailscale clients only"
+  name    = "local.c4pt41nr3x.xyz"
+  type    = "master"
 
   # SOA record configuration from zone file
   soa_mname   = "local.c4pt41nr3x.xyz"
@@ -41,8 +40,6 @@ resource "bind9_zone" "local_c4pt41nr3x_xyz_tailscale" {
 # -----------------------------------------------------------------------------
 
 resource "bind9_record" "ns1_tailscale" {
-  for_each = local.tailscale_a_records
-
   zone    = bind9_zone.local_c4pt41nr3x_xyz_tailscale.name
   name    = "ns1"
   type    = "A"
@@ -51,7 +48,7 @@ resource "bind9_record" "ns1_tailscale" {
 }
 
 resource "bind9_record" "tailscale_a_records" {
-  for_each = var.tailscale_a_records
+  for_each = var.bind9_zone_tailscale_a_records
 
   zone    = bind9_zone.local_c4pt41nr3x_xyz_tailscale.name
   name    = each.key

@@ -34,12 +34,7 @@ output "lan_a_records" {
 
 output "tailscale_a_records" {
   description = "A records in Tailscale zone"
-  value = {
-    ns1      = bind9_record.ns1_tailscale.records
-    firewall = bind9_record.firewall_tailscale.records
-    t480     = bind9_record.t480_tailscale.records
-    pixel_4a = bind9_record.pixel_4a_tailscale.records
-  }
+  value = var.bind9_zone_tailscale_a_records
 }
 
 # -----------------------------------------------------------------------------
@@ -48,5 +43,5 @@ output "tailscale_a_records" {
 
 output "service_cnames" {
   description = "Service CNAME records"
-  value       = local.service_cnames
+  value       = var.bind9_zone_lan_cname_records
 }

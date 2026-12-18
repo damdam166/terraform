@@ -30,7 +30,7 @@ variable "proxmox_api_token" {
 variable "bind9_endpoint" { type = string }
 
 variable "bind9_api_key" {
-  type        = string
-  sensitive   = true
+  type      = string
+  sensitive = true
 }
 

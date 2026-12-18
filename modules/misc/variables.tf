@@ -5,7 +5,7 @@
 
 variable "proxmox_api_endpoint" { type = string }
 variable "proxmox_api_token" {
-  type = string
+  type      = string
   sensitive = true
 }
 

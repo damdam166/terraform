@@ -5,7 +5,7 @@
 
 variable "proxmox_api_endpoint" { type = string }
 variable "proxmox_api_token" {
-  type = string
+  type      = string
   sensitive = true
 }
 
@@ -16,8 +16,8 @@ variable "proxmox_api_token" {
 variable "bind9_endpoint" { type = string }
 
 variable "bind9_api_key" {
-  type        = string
-  sensitive   = true
+  type      = string
+  sensitive = true
 }
 
 variable "bind9_zone_lan_a_records" { type = map(string) }
