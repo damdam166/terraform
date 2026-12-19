@@ -1,0 +1,112 @@
+# .gitea/workflows/terraform.yml
+---
+name: Terraform CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  BACKEND_STATE_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKEND_STATE_ENCRYPTION_PASSPHRASE }}
+  PROXMOX_API_TOKEN: ${{ secrets.PROXMOX_API_TOKEN }}
+  BIND9_API_KEY: ${{ secrets.BIND9_API_KEY }}
+  TF_HTTP_USERNAME: ${{ secrets.TF_HTTP_USERNAME }}
+  TF_HTTP_PASSWORD: ${{ secrets.TF_HTTP_PASSWORD }}
+  PROXMOX_SSH_PRIVATE_KEY: ${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}
+  PROXMOX_SSH_PRIVATE_KEY_PASSWORD: ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}
+
+jobs:
+  plan:
+    name: Terraform Plan
+    runs-on: ubuntu-latest
+    container:
+      image: image/ubuntu_terraform
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up SSH key and agent
+        run: |
+          mkdir -p ~/.ssh
+          echo "${PROXMOX_SSH_PRIVATE_KEY}" > ~/.ssh/id_ed25519__nodes
+          chmod 600 ~/.ssh/id_ed25519__nodes
+          eval "$(ssh-agent -s)"
+          SSH_ASKPASS_SCRIPT=$(mktemp)
+          printf '#!/bin/bash\necho "${PROXMOX_SSH_PRIVATE_KEY_PASSWORD}"\n' \
+            > "${SSH_ASKPASS_SCRIPT}"
+          chmod +x "${SSH_ASKPASS_SCRIPT}"
+          SSH_ASKPASS="${SSH_ASKPASS_SCRIPT}" \
+            SSH_ASKPASS_REQUIRE=force \
+            ssh-add ~/.ssh/id_ed25519__nodes
+
+      - name: Copy and populate terraform.auto.tfvars
+        run: |
+          cp environment/prod/terraform.example.auto.tfvars \
+            terraform.auto.tfvars
+          sed -i "s@backend_state_encryption_passphrase.*@backend_state_encryption_passphrase = \"${BACKEND_STATE_ENCRYPTION_PASSPHRASE}\"@" terraform.auto.tfvars
+          sed -i "s@proxmox_api_token.*@proxmox_api_token = \"${PROXMOX_API_TOKEN}\"@" terraform.auto.tfvars
+          sed -i "s@proxmox_ssh_username.*@proxmox_ssh_username = \"${TF_HTTP_USERNAME}\"@" terraform.auto.tfvars
+          sed -i "s@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = \"~/.ssh/id_ed25519__nodes\"@" terraform.auto.tfvars
+          sed -i "s@initialization_user_account_username.*@initialization_user_account_username = \"${TF_HTTP_USERNAME}\"@" terraform.auto.tfvars
+          sed -i "s@bind9_endpoint.*@bind9_endpoint = \"https://10.10.0.4:443\"@" terraform.auto.tfvars
+          sed -i "s@bind9_api_key.*@bind9_api_key = \"${BIND9_API_KEY}\"@" terraform.auto.tfvars
+
+      - name: Tofu Init
+        run: tofu init
+
+      - name: Tofu Plan
+        run: tofu plan -out=plan.out
+
+      - name: Upload plan artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: plan.out
+
+  apply:
+    name: Terraform Apply (Manual)
+    runs-on: ubuntu-latest
+    container:
+      image: image/ubuntuèterraform
+    if: github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Download plan artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: terraform-plan
+
+      - name: Set up SSH key and agent
+        run: |
+          mkdir -p ~/.ssh
+          echo "${PROXMOX_SSH_PRIVATE_KEY}" > ~/.ssh/id_ed25519__nodes
+          chmod 600 ~/.ssh/id_ed25519__nodes
+          eval "$(ssh-agent -s)"
+          SSH_ASKPASS_SCRIPT=$(mktemp)
+          printf '#!/bin/bash\necho "${PROXMOX_SSH_PRIVATE_KEY_PASSWORD}"\n' \
+            > "${SSH_ASKPASS_SCRIPT}"
+          chmod +x "${SSH_ASKPASS_SCRIPT}"
+          SSH_ASKPASS="${SSH_ASKPASS_SCRIPT}" \
+            SSH_ASKPASS_REQUIRE=force \
+            ssh-add ~/.ssh/id_ed25519__nodes
+
+      - name: Copy and populate terraform.auto.tfvars
+        run: |
+          cp environment/prod/terraform.example.auto.tfvars \
+            terraform.auto.tfvars
+          sed -i "s@backend_state_encryption_passphrase.*@backend_state_encryption_passphrase = \"${BACKEND_STATE_ENCRYPTION_PASSPHRASE}\"@" terraform.auto.tfvars
+          sed -i "s@proxmox_api_token.*@proxmox_api_token = \"${PROXMOX_API_TOKEN}\"@" terraform.auto.tfvars
+          sed -i "s@proxmox_ssh_username.*@proxmox_ssh_username = \"${TF_HTTP_USERNAME}\"@" terraform.auto.tfvars
+          sed -i "s@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = \"~/.ssh/id_ed25519__nodes\"@" terraform.auto.tfvars
+          sed -i "s@initialization_user_account_username.*@initialization_user_account_username = \"${TF_HTTP_USERNAME}\"@" terraform.auto.tfvars
+          sed -i "s@bind9_endpoint.*@bind9_endpoint = \"https://10.10.0.4:443\"@" terraform.auto.tfvars
+          sed -i "s@bind9_api_key.*@bind9_api_key = \"${BIND9_API_KEY}\"@" terraform.auto.tfvars
+
+      - name: Tofu Apply
+        run: tofu apply plan.out -auto-approve
+
