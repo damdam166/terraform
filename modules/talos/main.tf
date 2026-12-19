@@ -97,6 +97,10 @@ resource "proxmox_virtual_environment_vm" "talos" {
       }
     }
 
+    dns {
+      servers = each.value.vm_dns_servers
+    }
+
     # user_account {
     #   username = var.initialization_user_account_username
     #   keys     = var.initialization_user_account_keys

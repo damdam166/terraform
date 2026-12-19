@@ -60,6 +60,8 @@ variable "nodes" {
 
     vm_ipv4_address = string
     vm_ip_gateway   = string
+
+    vm_dns_servers = list(string)
   }))
 }
 

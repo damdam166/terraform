@@ -69,6 +69,10 @@ resource "proxmox_virtual_environment_vm" "generic-vm" {
       }
     }
 
+    dns {
+      servers = each.value.vm_dns_servers
+    }
+
     # user_account {
     #   username = each.value.vm_user_account_username
     #   keys     = each.value.vm_user_account_keys

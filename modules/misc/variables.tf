@@ -44,6 +44,8 @@ variable "nodes" {
     vm_ipv4_address = string
     vm_ip_gateway   = string
 
+    vm_dns_servers = list(string)
+
     # vm_user_account_username = string
     # vm_user_account_keys = list(string)
   }))
