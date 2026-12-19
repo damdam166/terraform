@@ -55,6 +55,29 @@ module "misc" {
       # vm_user_account_keys     = []
     },
 
+    # {
+    #   vm_vm_name           = "minecraft"
+    #   vm_node_name         = "pve-03"
+    #   vm_vm_id             = 502
+    #   vm_template_vm_id    = 501
+    #   vm_clone_full        = true
+    #   vm_cpu_cores         = 6
+    #   vm_cpu_type          = "x86-64-v2-AES"
+    #   vm_memory_dedicated  = 14000
+    #   vm_disk_datastore_id = "pve-03-main-zfs"
+    #   vm_disk_interface    = "virtio0"
+    #   vm_disk_size         = 20
+    #   vm_network_bridge    = "vmbr0"
+    #   vm_network_vlan_tag  = 10
+    #   vm_agent_enabled     = true
+    #   vm_agent_timeout     = "10m"
+    #   vm_ipv4_address      = "10.10.0.42/16"
+    #   vm_ip_gateway        = "10.10.0.1"
+    #   # vm_user_account_username = "admin"
+    #   # vm_user_account_keys     = []
+    # },
+
+
     {
       vm_vm_name           = "gitea-runner-1"
       vm_node_name         = "pve-04"
@@ -153,6 +176,7 @@ module "dns-app01" {
     "gitea-runner-1" = "10.10.0.81"
     "gitea-runner-2" = "10.10.0.82"
     "agent-1"        = "10.10.0.91"
+    "minecraft"      = "10.10.0.42"
   }
 
   # local.c4pt41nr3x.xyz.
@@ -176,7 +200,6 @@ module "dns-app01" {
     "wireguard.server",
     "flaresolverr.server",
     "jackett.server",
-    "minecraft.server",
     "image.server",
     "traefik.server",
     "navidrome.server",
@@ -197,7 +220,7 @@ module "dns-app01" {
     "talos-cp5"   = "10.20.0.15"
     "talos-cp6"   = "10.20.0.16"
     "talos-cp7"   = "10.20.0.17"
-    "talos-cp8"   = "10.20.0.18"
+    # "talos-cp8"   = "10.20.0.18"
   }
 
   # prod.c4pt41nr3x.xyz.
@@ -374,28 +397,6 @@ module "talos" {
       vm_agent_enabled             = true
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.17/16"
-      vm_ip_gateway                = "10.20.0.1"
-    },
-
-    {
-      vm_vm_name                   = "talos-cp8"
-      vm_image_target_datastore_id = "local"
-      vm_node_name                 = "pve-03"
-      vm_vm_id                     = 1118
-      vm_tags                      = ["talos", "cloud", "amd64", "1.14.18"]
-      vm_on_boot                   = true
-      vm_stop_on_destroy           = true
-      vm_cpu_cores                 = 4
-      vm_cpu_type                  = "x86-64-v2-AES"
-      vm_memory_dedicated          = 8096
-      vm_disk_datastore_id         = "pve-03-main-zfs"
-      vm_disk_interface            = "virtio0"
-      vm_disk_size                 = 40
-      vm_network_bridge            = "vmbr0"
-      vm_network_vlan_tag          = 20
-      vm_agent_enabled             = true
-      vm_agent_timeout             = "10m"
-      vm_ipv4_address              = "10.20.0.18/16"
       vm_ip_gateway                = "10.20.0.1"
     },
   ]
