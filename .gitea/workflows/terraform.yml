@@ -42,6 +42,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: ${{ env.TERRAFORM_IMAGE }}
+      credentials:
+        username: ${{ env.REGISTRY_USER }}
+        password: ${{ secrets.REGISTRY_TOKEN }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -89,6 +92,9 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: image/ubuntuèterraform
+      credentials:
+        username: ${{ env.REGISTRY_USER }}
+        password: ${{ secrets.REGISTRY_TOKEN }}
     if: github.event_name == 'workflow_dispatch'
     steps:
       - name: Checkout code
