@@ -18,12 +18,30 @@ env:
   PROXMOX_SSH_PRIVATE_KEY: ${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}
   PROXMOX_SSH_PRIVATE_KEY_PASSWORD: ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}
 
+  REGISTRY_URL: ${{ vars.REGISTRY_URL }}
+  REGISTRY_USER: ${{ vars.REGISTRY_USER }}
+  TERRAFORM_IMAGE: ${{ vars.REGISTRY_URL }}/image/ubuntu_terraform:latest
+
 jobs:
+  registry-login:
+    name: Login & Pull Terraform Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to container registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY_URL }}
+          username: ${{ env.REGISTRY_USER }}
+          password: ${{ secrets.REGISTRY_TOKEN }}
+
+      - name: Pull image
+        run: docker pull ${{ env.TERRAFORM_IMAGE }}
+
   plan:
     name: Terraform Plan
     runs-on: ubuntu-latest
     container:
-      image: image/ubuntu_terraform
+      image: ${{ env.TERRAFORM_IMAGE }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
