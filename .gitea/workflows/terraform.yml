@@ -38,7 +38,7 @@ jobs:
           chmod 600 ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
           eval "$(ssh-agent -s)"
 
-          echo `${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}` | ssh-add -p ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
+          echo '${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}' | ssh-add -p ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
 
       - name: Copy example tfvars
         run: |
