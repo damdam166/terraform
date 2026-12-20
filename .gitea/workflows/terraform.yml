@@ -74,7 +74,7 @@ jobs:
         run: tofu init
 
       - name: Tofu Plan (automatic on push/PR)
-        run: echo "test"
+        run: tofu plan
 
   terraform-apply:
     name: Terraform Apply
