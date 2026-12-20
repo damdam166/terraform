@@ -18,14 +18,28 @@ env:
   TERRAFORM_IMAGE: ${{ vars.REGISTRY_URL }}/image/ubuntu_terraform:latest
 
 jobs:
+  registry-login:
+    name: Login & Pull Linter Image
+    runs-on: ubuntu-latest
+    steps:
+      - name: Log in to container registry
+        uses: docker/login-action@v2
+        with:
+          registry: ${{ env.REGISTRY_URL }}
+          username: ${{ vars.REGISTRY_USER }}
+          password: ${{ secrets.REGISTRY_TOKEN }}
+
+      - name: Pull ubuntu_terraform image
+        run: docker pull ${{ env.TERRAFORM_IMAGE }}
+
   terraform:
     name: Terraform
     runs-on: ubuntu-latest
-      # container:
-      #   image: ${{ env.TERRAFORM_IMAGE }}
-      #   credentials:
-      #     username: ${{ vars.REGISTRY_USER }}
-      #     password: ${{ secrets.REGISTRY_TOKEN }}
+    container:
+      image: ${{ env.TERRAFORM_IMAGE }}
+      credentials:
+        username: ${{ vars.REGISTRY_USER }}
+        password: ${{ secrets.REGISTRY_TOKEN }}
 
     steps:
       - name: Checkout code
