@@ -43,7 +43,7 @@ jobs:
         password: ${{ secrets.REGISTRY_TOKEN }}
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7
+        uses: https://gitea.com/actions/checkout@v4
 
       - name: Set up SSH key and agent
         run: |
