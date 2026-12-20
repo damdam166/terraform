@@ -217,7 +217,7 @@ module "dns-app01" {
 
   # prod.c4pt41nr3x.xyz.
   bind9_zone_prod_a_records = {
-    "cluster-vip" = "10.20.0.105"
+    "cluster-vip" = "10.20.0.10"
     "talos-cp1"   = "10.20.0.11"
     "talos-cp2"   = "10.20.0.12"
     "talos-cp3"   = "10.20.0.13"
@@ -253,6 +253,7 @@ module "talos" {
   talos_cluster_name       = "MyCoolCluster"
   talos_kubernetes_version = "1.35.2"
   talos_cluster_endpoint   = "https://10.20.0.11:6443"
+  talos_cluster_vip        = "10.20.0.10"
 
   talos_node_ips_control_plane = [
     "10.20.0.11",

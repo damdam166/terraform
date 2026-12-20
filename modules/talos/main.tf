@@ -113,7 +113,8 @@ resource "proxmox_virtual_environment_vm" "talos" {
 # ---------------------------------------------------------------------------
 
 locals {
-  node_ips = [for node in var.nodes : split("/", node.vm_ipv4_address)[0]]
+  node_ips         = [for node in var.nodes : split("/", node.vm_ipv4_address)[0]]
+  cluster_endpoint = "https://${var.talos_cluster_vip}:6443"
 }
 
 resource "talos_machine_secrets" "machine_secrets" {
@@ -123,7 +124,7 @@ resource "talos_machine_secrets" "machine_secrets" {
 data "talos_client_configuration" "client_config" {
   cluster_name         = var.talos_cluster_name
   client_configuration = talos_machine_secrets.machine_secrets.client_configuration
-  endpoints            = [var.talos_cluster_endpoint]
+  endpoints            = [local.cluster_endpoint]
   nodes                = local.node_ips
 }
 
@@ -136,7 +137,7 @@ locals {
 }
 
 data "talos_machine_configuration" "machine_config_control_plane" {
-  cluster_endpoint = var.talos_cluster_endpoint
+  cluster_endpoint = local.cluster_endpoint
   cluster_name     = var.talos_cluster_name
   machine_secrets  = talos_machine_secrets.machine_secrets.machine_secrets
   machine_type     = "controlplane"
@@ -153,6 +154,19 @@ data "talos_machine_configuration" "machine_config_control_plane" {
         install = {
           disk  = "/dev/vda" # virtio0 disk
           image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
+        }
+      }
+    }),
+
+    yamlencode({
+      machine = {
+        network = {
+          interfaces = [{
+            interface = "eth0"
+            vip = {
+              ip = var.talos_cluster_vip
+            }
+          }]
         }
       }
     }),
@@ -188,7 +202,7 @@ locals {
 }
 
 data "talos_machine_configuration" "machine_worker" {
-  cluster_endpoint   = var.talos_cluster_endpoint
+  cluster_endpoint   = local.cluster_endpoint
   cluster_name       = var.talos_cluster_name
   machine_secrets    = talos_machine_secrets.machine_secrets.machine_secrets
   machine_type       = "worker"
@@ -198,7 +212,7 @@ data "talos_machine_configuration" "machine_worker" {
 }
 
 data "talos_machine_configuration" "machine_config_worker" {
-  cluster_endpoint = var.talos_cluster_endpoint
+  cluster_endpoint = local.cluster_endpoint
   cluster_name     = var.talos_cluster_name
   machine_secrets  = talos_machine_secrets.machine_secrets.machine_secrets
   machine_type     = "worker"

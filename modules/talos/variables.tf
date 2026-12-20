@@ -29,6 +29,7 @@ variable "talos_image_factory_id" { type = string }
 
 variable "talos_cluster_name" { type = string }
 variable "talos_cluster_endpoint" { type = string }
+variable "talos_cluster_vip" { type = string }
 
 variable "talos_kubernetes_version" { type = string }
 
