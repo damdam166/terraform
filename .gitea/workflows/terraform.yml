@@ -7,7 +7,7 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
-      # workflow_dispatch:
+  workflow_dispatch:
 
 env:
   TF_HTTP_USERNAME: ${{ secrets.TF_HTTP_USERNAME }}
@@ -28,6 +28,39 @@ jobs:
         password: ${{ secrets.REGISTRY_TOKEN }}
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+      # - name: Checkout code
+      #   uses: actions/checkout@v4
 
+      - name: Set up SSH key and agent
+        run: |
+          mkdir -p ~/.ssh
+          echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY }} > ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
+          chmod 600 ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
+          eval "$(ssh-agent -s)"
+
+          echo "#!/bin/sh" > ${{ env.ASKPASS_FILE }}
+          echo "echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}" >> ${{ env.ASKPASS_FILE }}
+          DISPLAY=1 SSH_ASKPASS=${{ env.ASKPASS_FILE }} ssh-add ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}  < /dev/null
+
+      - name: Copy example tfvars
+        run: |
+          cp environment/prod/terraform.example.auto.tfvars terraform.auto.tfvars
+
+          sed -i 's/_BACKEND_STATE_ENCRYPTION_PASSPHRASE/${{ secrets.BACKEND_STATE_ENCRYPTION_PASSPHRASE }}/g' terraform.auto.tfvars
+          sed -i 's/_PROXMOX_API_TOKEN/${{ secrets.PROXMOX_API_TOKEN }}/g' terraform.auto.tfvars
+
+          sed -i 's/_PROXMOX_SSH_USERNAME/${{ secrets.PROXMOX_SSH_USERNAME }}/g' terraform.auto.tfvars
+          sed -i 's/_PROXMOX_SSH_PRIVATE_KEY_FILE/${{ vars.TERRAFORM_SSH_PRIVATE_KEY_FILE_NAME }}/g' terraform.auto.tfvars
+
+          sed -i 's/_BIND9_ENDPOINT/${{ vars.BIND9_ENDPOINT}}/g' terraform.auto.tfvars
+          sed -i 's/_BIND9_API_KEY/${{ secrets.BIND9_API_KEY}}/g' terraform.auto.tfvars
+
+      - name: Tofu Init
+        run: tofu init
+
+      - name: Tofu Plan (automatic on push/PR)
+        run: tofu plan -out=plan.out
+
+      - name: Tofu Apply (manual via workflow_dispatch)
+        if: github.event_name == 'workflow_dispatch'
+        run: tofu apply plan.out -auto-approve
