@@ -34,7 +34,7 @@ jobs:
       - name: Set up SSH key and agent
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}" > ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
+          echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY }} > ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
           chmod 600 ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
           eval "$(ssh-agent -s)"
 
