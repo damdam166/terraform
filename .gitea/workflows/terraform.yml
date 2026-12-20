@@ -40,7 +40,7 @@ jobs:
 
           echo "#!/bin/sh" > ${{ env.ASKPASS_FILE }}
           echo "echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}" >> ${{ env.ASKPASS_FILE }}
-          DISPLAY=1 SSH_ASKPASS=${{ env.ASKPASS_FILE }} ssh-add ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}  < /dev/null
+          DISPLAY=1 SSH_ASKPASS=${{ env.ASKPASS_FILE }} ssh-add ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}  < /dev/null
 
       - name: Copy example tfvars
         run: |
