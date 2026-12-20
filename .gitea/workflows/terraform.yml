@@ -38,8 +38,7 @@ jobs:
           chmod 600 ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
           eval "$(ssh-agent -s)"
 
-          echo "#!/bin/sh" > ${{ env.ASKPASS_FILE }}
-          echo "echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}" >> ${{ env.ASKPASS_FILE }}
+          echo "echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}" > ${{ env.ASKPASS_FILE }}
           cat ${{ env.ASKPASS_FILE }} | ssh-add -p ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
 
       - name: Copy example tfvars
