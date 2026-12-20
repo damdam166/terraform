@@ -35,7 +35,7 @@ jobs:
         run: |
           mkdir -p ~/.ssh
           echo "${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}" > ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
-          chmod 600 ~/.ssh/id_ed25519__nodes
+          chmod 600 ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
           eval "$(ssh-agent -s)"
 
           echo "#!/bin/sh" > ${{ env.ASKPASS_FILE }}
@@ -50,9 +50,9 @@ jobs:
           sed -i 's@proxmox_api_token.*@proxmox_api_token = "${{ secrets.PROXMOX_API_TOKEN }}"@' terraform.auto.tfvars
 
           sed -i 's@proxmox_ssh_username.*@proxmox_ssh_username = "${{ secrets.TF_HTTP_USERNAME }}"@' terraform.auto.tfvars
-          sed -i 's@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = "${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}"'@' terraform.auto.tfvars
+          sed -i 's@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = "${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}"@' terraform.auto.tfvars
 
-          sed -i 's@bind9_endpoint.*@bind9_endpoint = "${{ vars.BIND9_ENDPOINT }}"'@' terraform.auto.tfvars
+          sed -i 's@bind9_endpoint.*@bind9_endpoint = "${{ vars.BIND9_ENDPOINT }}"@' terraform.auto.tfvars
           sed -i 's@bind9_api_key.*@bind9_api_key = "${{ secrets. BIND9_API_KEY }}"@' terraform.auto.tfvars
 
       - name: Tofu Init
