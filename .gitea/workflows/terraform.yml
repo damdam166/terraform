@@ -39,6 +39,7 @@ jobs:
 
   plan:
     name: Terraform Plan
+    needs: registry-login
     runs-on: ubuntu-latest
     container:
       image: ${{ env.TERRAFORM_IMAGE }}
@@ -89,6 +90,7 @@ jobs:
 
   apply:
     name: Terraform Apply (Manual)
+    needs: registry-login
     runs-on: ubuntu-latest
     container:
       image: image/ubuntuèterraform
