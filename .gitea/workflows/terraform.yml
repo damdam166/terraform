@@ -35,7 +35,7 @@ jobs:
         run: |
           sleep 20000
           mkdir -p ~/.ssh
-          echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY }} > ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
+          echo """${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}""" > ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
           chmod 600 ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
           eval "$(ssh-agent -s)"
 
