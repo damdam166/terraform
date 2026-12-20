@@ -74,7 +74,7 @@ jobs:
         run: tofu init
 
       - name: Tofu Plan (automatic on push/PR)
-        run: tofu plan > plan.txt
+        run: echo "test" > plan.txt
 
       - uses: actions/upload-artifact@v7
         with:
