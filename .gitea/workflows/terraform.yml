@@ -74,7 +74,7 @@ jobs:
         run: tofu init
 
       - name: Tofu Plan (automatic on push/PR)
-        run: tofu plan
+        run: tofu plan -lock-timeout="5s"
 
   terraform-apply:
     name: Terraform Apply
