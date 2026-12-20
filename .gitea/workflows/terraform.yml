@@ -74,11 +74,11 @@ jobs:
         run: tofu init
 
       - name: Tofu Plan (automatic on push/PR)
-        run: tofu plan -out=plan.out
+        run: tofu plan > plan.txt
 
       - uses: actions/upload-artifact@v7
         with:
-          path: plan.out
+          path: plan.txt
           archive: false
 
   terraform-apply:
@@ -98,5 +98,5 @@ jobs:
 
       - name: Tofu Apply (manual via workflow_dispatch)
         if: github.event_name == 'workflow_dispatch'
-        run: tofu apply plan.out -auto-approve
+        run: tofu apply -auto-approve
 
