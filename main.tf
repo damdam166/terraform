@@ -29,7 +29,7 @@ module "misc" {
       vm_agent_timeout     = "10m"
       vm_ipv4_address      = "10.10.0.11/16"
       vm_ip_gateway        = "10.10.0.1"
-      vm_dns_servers       = ["10.10.0.4", "10.10.0.1", "1.1.1.1"]
+      vm_dns_servers       = ["10.10.0.1", "1.1.1.1"]
       # vm_user_account_username = "admin"
       # vm_user_account_keys     = []
     },
@@ -52,7 +52,7 @@ module "misc" {
       vm_agent_timeout     = "10m"
       vm_ipv4_address      = "10.10.0.91/16"
       vm_ip_gateway        = "10.10.0.1"
-      vm_dns_servers       = ["10.10.0.4", "10.10.0.1", "1.1.1.1"]
+      vm_dns_servers       = ["10.10.0.1", "1.1.1.1"]
       # vm_user_account_username = "admin"
       # vm_user_account_keys     = []
     },
@@ -75,7 +75,7 @@ module "misc" {
     #   vm_agent_timeout     = "10m"
     #   vm_ipv4_address      = "10.10.0.42/16"
     #   vm_ip_gateway        = "10.10.0.1"
-    #   vm_dns_servers       = ["10.10.0.4", "10.50.0.1", "1.1.1.1"]
+    #   vm_dns_servers       = ["10.50.0.1", "1.1.1.1"]
     #   # vm_user_account_username = "admin"
     #   # vm_user_account_keys     = []
     # },
@@ -99,7 +99,7 @@ module "misc" {
       vm_agent_timeout     = "10m"
       vm_ipv4_address      = "10.10.0.81/16"
       vm_ip_gateway        = "10.10.0.1"
-      vm_dns_servers       = ["10.10.0.4", "10.10.0.1", "1.1.1.1"]
+      vm_dns_servers       = ["10.10.0.1", "1.1.1.1"]
       # vm_user_account_username = "admin"
       # vm_user_account_keys     = []
     },
@@ -122,7 +122,7 @@ module "misc" {
       vm_agent_timeout     = "10m"
       vm_ipv4_address      = "10.10.0.82/16"
       vm_ip_gateway        = "10.10.0.1"
-      vm_dns_servers       = ["10.10.0.4", "10.10.0.1", "1.1.1.1"]
+      vm_dns_servers       = ["10.10.0.1", "1.1.1.1"]
       # vm_user_account_username = "admin"
       # vm_user_account_keys     = []
     },
@@ -252,19 +252,19 @@ module "talos" {
 
   talos_cluster_name       = "MyCoolCluster"
   talos_kubernetes_version = "1.35.2"
-  talos_cluster_endpoint   = "10.10.0.11/16"
+  talos_cluster_endpoint   = "https://10.20.0.11:6443"
 
   talos_node_ips_control_plane = [
-    "10.10.0.11/16",
-    "10.10.0.12/16",
-    "10.10.0.13/16",
+    "10.20.0.11/16",
+    "10.20.0.12/16",
+    "10.20.0.13/16",
   ]
 
   talos_node_ips_workers = [
-    "10.10.0.14/16",
-    "10.10.0.15/16",
-    "10.10.0.16/16",
-    "10.10.0.17/16",
+    "10.20.0.14/16",
+    "10.20.0.15/16",
+    "10.20.0.16/16",
+    "10.20.0.17/16",
   ]
 
   nodes = [
@@ -288,7 +288,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.11/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
 
     {
@@ -311,7 +311,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.12/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
 
     {
@@ -334,7 +334,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.13/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
 
     {
@@ -357,7 +357,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.14/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
 
     {
@@ -380,7 +380,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.15/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
 
     {
@@ -403,7 +403,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.16/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
 
     {
@@ -426,7 +426,7 @@ module "talos" {
       vm_agent_timeout             = "10m"
       vm_ipv4_address              = "10.20.0.17/16"
       vm_ip_gateway                = "10.20.0.1"
-      vm_dns_servers               = ["10.10.0.4", "10.20.0.1", "1.1.1.1"]
+      vm_dns_servers               = ["10.20.0.1", "1.1.1.1"]
     },
   ]
 }
