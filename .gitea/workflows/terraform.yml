@@ -46,14 +46,14 @@ jobs:
         run: |
           cp environment/prod/terraform.example.auto.tfvars terraform.auto.tfvars
 
-          sed -i 's@backend_state_encryption_passphrase.*@backend_state_encryption_passphrase = "${{ secrets.BACKEND_STATE_ENCRYPTION_PASSPHRASE }}"@' terraform.auto.tfvars
-          sed -i 's@proxmox_api_token.*@proxmox_api_token = "${{ secrets.PROXMOX_API_TOKEN }}"@' terraform.auto.tfvars
+          sed -i 's/_BACKEND_STATE_ENCRYPTION_PASSPHRASE/${{ secrets.BACKEND_STATE_ENCRYPTION_PASSPHRASE }}/g' terraform.auto.tfvars
+          sed -i 's/_PROXMOX_API_TOKEN/${{ secrets.PROXMOX_API_TOKEN }}/g' terraform.auto.tfvars
 
-          sed -i 's@proxmox_ssh_username.*@proxmox_ssh_username = "${{ secrets.TF_HTTP_USERNAME }}"@' terraform.auto.tfvars
-          sed -i 's@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = "${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}"@' terraform.auto.tfvars
+          sed -i 's/_PROXMOX_SSH_USERNAME/${{ secrets.PROXMOX_SSH_USERNAME }}/g' terraform.auto.tfvars
+          sed -i 's/_PROXMOX_SSH_PRIVATE_KEY_FILE/${{ vars.TERRAFORM_SSH_PRIVATE_KEY_FILE_NAME }}/g' terraform.auto.tfvars
 
-          sed -i 's@bind9_endpoint.*@bind9_endpoint = "${{ vars.BIND9_ENDPOINT }}"@' terraform.auto.tfvars
-          sed -i 's@bind9_api_key.*@bind9_api_key = "${{ secrets. BIND9_API_KEY }}"@' terraform.auto.tfvars
+          sed -i 's/_BIND9_ENDPOINT/${{ vars.BIND9_ENDPOINT}}/g' terraform.auto.tfvars
+          sed -i 's/_BIND9_API_KEY/${{ secrets.BIND9_API_KEY}}/g' terraform.auto.tfvars
 
       - name: Tofu Init
         run: tofu init
