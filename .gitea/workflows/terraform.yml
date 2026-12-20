@@ -80,6 +80,7 @@ jobs:
     name: Terraform Apply
     needs: terraform-plan
     runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
     container:
       image: ${{ env.TERRAFORM_IMAGE }}
       credentials:
@@ -92,6 +93,5 @@ jobs:
       - *tofu_init
 
       - name: Tofu Apply (manual via workflow_dispatch)
-        if: github.event_name == 'workflow_dispatch'
         run: tofu apply -auto-approve
 
