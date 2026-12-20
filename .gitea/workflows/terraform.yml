@@ -44,7 +44,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        token: ${{ secrets.test }}
+        with:
+          token: ${{ secrets.test }}
 
       - name: Set up SSH key and agent
         run: |
