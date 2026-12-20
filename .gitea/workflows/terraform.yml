@@ -14,7 +14,6 @@ env:
   TF_HTTP_PASSWORD: ${{ secrets.TF_HTTP_PASSWORD }}
 
   ASKPASS_FILE: ~/.ssh/askpass
-  PROXMOX_SSH_PRIVATE_KEY_PASSWORD: ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}
 
   TERRAFORM_IMAGE: ${{ vars.REGISTRY_URL }}/image/ubuntu_terraform:latest
 
@@ -25,7 +24,7 @@ jobs:
     container:
       image: ${{ env.TERRAFORM_IMAGE }}
       credentials:
-        username: ${{ env.REGISTRY_USER }}
+        username: ${{ vars.REGISTRY_USER }}
         password: ${{ secrets.REGISTRY_TOKEN }}
 
     steps:
@@ -35,13 +34,13 @@ jobs:
       - name: Set up SSH key and agent
         run: |
           mkdir -p ~/.ssh
-          echo "${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}" > ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
+          echo "${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}" > ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}
           chmod 600 ~/.ssh/id_ed25519__nodes
           eval "$(ssh-agent -s)"
 
           echo "#!/bin/sh" > ${{ env.ASKPASS_FILE }}
           echo "echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY_PASSWORD }}" >> ${{ env.ASKPASS_FILE }}
-          DISPLAY=1 SSH_ASKPASS=${{ env.ASKPASS_FILE }} ssh-add ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}  < /dev/null
+          DISPLAY=1 SSH_ASKPASS=${{ env.ASKPASS_FILE }} ssh-add ${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}  < /dev/null
 
       - name: Copy example tfvars
         run: |
@@ -51,7 +50,7 @@ jobs:
           sed -i 's@proxmox_api_token.*@proxmox_api_token = "${{ secrets.PROXMOX_API_TOKEN }}"@' terraform.auto.tfvars
 
           sed -i 's@proxmox_ssh_username.*@proxmox_ssh_username = "${{ secrets.TF_HTTP_USERNAME }}"@' terraform.auto.tfvars
-          sed -i 's@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = "${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}"'@' terraform.auto.tfvars
+          sed -i 's@proxmox_ssh_private_key_file.*@proxmox_ssh_private_key_file = "${{ env.TERRAFORM_SSH_KEY_FILE_NAME }}"'@' terraform.auto.tfvars
 
           sed -i 's@bind9_endpoint.*@bind9_endpoint = "${{ vars.BIND9_ENDPOINT }}"'@' terraform.auto.tfvars
           sed -i 's@bind9_api_key.*@bind9_api_key = "${{ secrets. BIND9_API_KEY }}"@' terraform.auto.tfvars
@@ -60,7 +59,6 @@ jobs:
         run: tofu init
 
       - name: Tofu Plan (automatic on push/PR)
-        if: github.event_name != 'workflow_dispatch'
         run: tofu plan -out=plan.out
 
       - name: Tofu Apply (manual via workflow_dispatch)
