@@ -32,8 +32,8 @@ jobs:
       - name: Pull ubuntu_terraform image
         run: docker pull ${{ env.TERRAFORM_IMAGE }}
 
-  terraform:
-    name: Terraform
+  terraform-plan:
+    name: Terraform Plan
     needs: registry-login
     runs-on: ubuntu-latest
     container:
@@ -42,10 +42,10 @@ jobs:
         username: ${{ vars.REGISTRY_USER }}
         password: ${{ secrets.REGISTRY_TOKEN }}
     steps:
-      - name: Checkout code
+      - &checkout_code
         uses: https://gitea.com/actions/checkout@v3
 
-      - name: Set up SSH key and agent
+      - &setup_ssh_key
         run: |
           mkdir -p ~/.ssh
           echo """${{ secrets.PROXMOX_SSH_PRIVATE_KEY }}""" > ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
@@ -57,7 +57,7 @@ jobs:
           chmod +x ${{ env.ASKPASS_FILE }}
           SSH_ASKPASS_REQUIRE=force SSH_ASKPASS=${{ env.ASKPASS_FILE }} ssh-add ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }} < /dev/null
 
-      - name: Copy example tfvars
+      - &copy_environment_variables
         run: |
           cp environment/prod/terraform.example.auto.tfvars terraform.auto.tfvars
 
@@ -70,7 +70,7 @@ jobs:
           sed -i 's|_BIND9_ENDPOINT|${{ vars.BIND9_ENDPOINT}}|g' terraform.auto.tfvars
           sed -i 's|_BIND9_API_KEY|${{ secrets.BIND9_API_KEY}}|g' terraform.auto.tfvars
 
-      - name: Tofu Init
+      - &tofu_init
         run: tofu init
 
       - name: Tofu Plan (automatic on push/PR)
@@ -81,6 +81,22 @@ jobs:
           path: plan.out
           archive: false
 
+  terraform-apply:
+    name: Terraform Apply
+    needs: terraform-plan
+    runs-on: ubuntu-latest
+    container:
+      image: ${{ env.TERRAFORM_IMAGE }}
+      credentials:
+        username: ${{ vars.REGISTRY_USER }}
+        password: ${{ secrets.REGISTRY_TOKEN }}
+    steps:
+      - *checkout_code
+      - *setup_ssh_key
+      - *copy_environment_variables
+      - *tofu_init
+
       - name: Tofu Apply (manual via workflow_dispatch)
         if: github.event_name == 'workflow_dispatch'
         run: tofu apply plan.out -auto-approve
+
