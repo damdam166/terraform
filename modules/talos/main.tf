@@ -113,7 +113,7 @@ resource "proxmox_virtual_environment_vm" "talos" {
 # ---------------------------------------------------------------------------
 
 locals {
-  node_ips = [for node in var.nodes : node.vm_ipv4_address]
+  node_ips = [for node in var.nodes : split("/", node.vm_ipv4_address)[0]]
 }
 
 resource "talos_machine_secrets" "machine_secrets" {
@@ -171,13 +171,12 @@ resource "talos_machine_configuration_apply" "machine_config_control_plane" {
   node                        = each.value
 }
 
-resource "talos_machine_bootstrap" "machine_bootstrap_control_plane" {
-  for_each = toset(local.node_ips_control_plane)
-
-  depends_on           = [talos_machine_configuration_apply.machine_config_control_plane]
-  node                 = each.value
+resource "talos_machine_bootstrap" "bootstrap_first_control_plane" {
+  node                 = local.node_ips_control_plane[0]
   client_configuration = talos_machine_secrets.machine_secrets.client_configuration
-  endpoint             = var.talos_cluster_endpoint
+  endpoint             = local.node_ips_control_plane[0]
+
+  depends_on = [talos_machine_configuration_apply.machine_config_control_plane]
 }
 
 # ---------------------------------------------------------------------------
@@ -222,18 +221,9 @@ data "talos_machine_configuration" "machine_config_worker" {
 resource "talos_machine_configuration_apply" "machine_config_worker" {
   for_each = toset(local.node_ips_workers)
 
-  depends_on                  = [proxmox_virtual_environment_vm.talos]
+  depends_on                  = [proxmox_virtual_environment_vm.talos, talos_machine_bootstrap.bootstrap_first_control_plane]
   client_configuration        = talos_machine_secrets.machine_secrets.client_configuration
   machine_configuration_input = data.talos_machine_configuration.machine_config_worker.machine_configuration
   node                        = each.value
-}
-
-resource "talos_machine_bootstrap" "machine_bootstrap_worker" {
-  for_each = toset(local.node_ips_workers)
-
-  depends_on           = [talos_machine_configuration_apply.machine_config_worker]
-  node                 = each.value
-  client_configuration = talos_machine_secrets.machine_secrets.client_configuration
-  endpoint             = var.talos_cluster_endpoint
 }
 
