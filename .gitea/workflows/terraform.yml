@@ -76,7 +76,6 @@ jobs:
       - name: Tofu Plan (automatic on push/PR)
         run: |
           tofu plan -lock=false -input=false -no-color > /tmp/plan.log 2>&1 &
-          tail -f /tmp/plan.log
 
   terraform-apply:
     name: Terraform Apply
