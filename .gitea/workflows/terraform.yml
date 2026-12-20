@@ -24,7 +24,7 @@ env:
 
 jobs:
   registry-login:
-    name: Login & Pull Terraform Image
+    name: Login and Pull Terraform Image
     runs-on: ubuntu-latest
     steps:
       - name: Log in to container registry
