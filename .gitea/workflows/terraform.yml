@@ -19,7 +19,7 @@ env:
 
 jobs:
   registry-login:
-    name: Login & Pull Linter Image
+    name: Login & Pull Terraform Image
     runs-on: ubuntu-latest
     steps:
       - name: Log in to container registry
@@ -41,7 +41,6 @@ jobs:
       credentials:
         username: ${{ vars.REGISTRY_USER }}
         password: ${{ secrets.REGISTRY_TOKEN }}
-
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
