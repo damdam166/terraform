@@ -59,6 +59,7 @@ jobs:
 
       - name: Copy example tfvars
         run: |
+          sleep 20000
           cp environment/prod/terraform.example.auto.tfvars terraform.auto.tfvars
 
           sed -i 's/_BACKEND_STATE_ENCRYPTION_PASSPHRASE/${{ secrets.BACKEND_STATE_ENCRYPTION_PASSPHRASE }}/g' terraform.auto.tfvars
