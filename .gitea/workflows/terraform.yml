@@ -33,6 +33,7 @@ jobs:
 
       - name: Set up SSH key and agent
         run: |
+          sleep 20000
           mkdir -p ~/.ssh
           echo ${{ secrets.PROXMOX_SSH_PRIVATE_KEY }} > ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
           chmod 600 ${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}
@@ -51,7 +52,7 @@ jobs:
           sed -i 's/_PROXMOX_API_TOKEN/${{ secrets.PROXMOX_API_TOKEN }}/g' terraform.auto.tfvars
 
           sed -i 's/_PROXMOX_SSH_USERNAME/${{ secrets.PROXMOX_SSH_USERNAME }}/g' terraform.auto.tfvars
-          sed -i 's/_PROXMOX_SSH_PRIVATE_KEY_FILE/${{ vars.TERRAFORM_SSH_PRIVATE_KEY_FILE_NAME }}/g' terraform.auto.tfvars
+          sed -i 's/_PROXMOX_SSH_PRIVATE_KEY_FILE/${{ vars.TERRAFORM_SSH_KEY_FILE_NAME }}/g' terraform.auto.tfvars
 
           sed -i 's/_BIND9_ENDPOINT/${{ vars.BIND9_ENDPOINT}}/g' terraform.auto.tfvars
           sed -i 's/_BIND9_API_KEY/${{ secrets.BIND9_API_KEY}}/g' terraform.auto.tfvars
