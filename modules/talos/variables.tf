@@ -27,6 +27,14 @@ variable "proxmox_ssh_private_key_file" { type = string }
 variable "talos_version" { type = string }
 variable "talos_image_factory_id" { type = string }
 
+variable "talos_cluster_name" { type = string }
+variable "talos_cluster_endpoint" { type = string }
+
+variable "talos_kubernetes_version" { type = string }
+
+variable "talos_node_ips_control_plane" { type = list(string) }
+variable "talos_node_ips_workers" { type = list(string) }
+
 # ---------------------------------------------------------------------------
 # VM Creation.
 # ---------------------------------------------------------------------------

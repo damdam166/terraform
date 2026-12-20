@@ -107,3 +107,133 @@ resource "proxmox_virtual_environment_vm" "talos" {
     # }
   }
 }
+
+# ---------------------------------------------------------------------------
+# Cluster config.
+# ---------------------------------------------------------------------------
+
+locals {
+  node_ips = [for node in var.nodes : node.vm_ipv4_address]
+}
+
+resource "talos_machine_secrets" "machine_secrets" {
+  talos_version = var.talos_version
+}
+
+data "talos_client_configuration" "client_config" {
+  cluster_name         = var.talos_cluster_name
+  client_configuration = talos_machine_secrets.machine_secrets.client_configuration
+  endpoints            = [var.talos_cluster_endpoint]
+  nodes                = local.node_ips
+}
+
+# ---------------------------------------------------------------------------
+# Control Plane config.
+# ---------------------------------------------------------------------------
+
+locals {
+  node_ips_control_plane = var.talos_node_ips_control_plane
+}
+
+data "talos_machine_configuration" "machine_config_control_plane" {
+  cluster_endpoint = var.talos_cluster_endpoint
+  cluster_name     = var.talos_cluster_name
+  machine_secrets  = talos_machine_secrets.machine_secrets.machine_secrets
+  machine_type     = "controlplane"
+
+  config_patches = [
+    yamlencode({
+      cluster = {
+        allowSchedulingOnControlPlanes = true # Allow a control plane to work.
+      }
+    }),
+
+    yamlencode({
+      machine = {
+        install = {
+          disk  = "/dev/vda" # virtio0 disk
+          image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
+        }
+      }
+    }),
+  ]
+
+  kubernetes_version = "v${var.talos_kubernetes_version}"
+  talos_version      = var.talos_version
+}
+
+resource "talos_machine_configuration_apply" "machine_config_control_plane" {
+  for_each = toset(local.node_ips_control_plane)
+
+  depends_on                  = [proxmox_virtual_environment_vm.talos]
+  client_configuration        = talos_machine_secrets.machine_secrets.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.machine_config_control_plane.machine_configuration
+  node                        = each.value
+}
+
+resource "talos_machine_bootstrap" "machine_bootstrap_control_plane" {
+  for_each = toset(local.node_ips_control_plane)
+
+  depends_on           = [talos_machine_configuration_apply.machine_config_control_plane]
+  node                 = each.value
+  client_configuration = talos_machine_secrets.machine_secrets.client_configuration
+  endpoint             = var.talos_cluster_endpoint
+}
+
+# ---------------------------------------------------------------------------
+# Worker config.
+# ---------------------------------------------------------------------------
+
+locals {
+  node_ips_workers = var.talos_node_ips_workers
+}
+
+data "talos_machine_configuration" "machine_worker" {
+  cluster_endpoint   = var.talos_cluster_endpoint
+  cluster_name       = var.talos_cluster_name
+  machine_secrets    = talos_machine_secrets.machine_secrets.machine_secrets
+  machine_type       = "worker"
+  config_patches     = []
+  kubernetes_version = "v${var.talos_kubernetes_version}"
+  talos_version      = var.talos_version
+}
+
+data "talos_machine_configuration" "machine_config_worker" {
+  cluster_endpoint = var.talos_cluster_endpoint
+  cluster_name     = var.talos_cluster_name
+  machine_secrets  = talos_machine_secrets.machine_secrets.machine_secrets
+  machine_type     = "worker"
+
+  config_patches = [
+    yamlencode({
+      machine = {
+        install = {
+          disk  = "/dev/vda" # virtio0 disk
+          image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
+        }
+      }
+    }),
+  ]
+
+  kubernetes_version = "v${var.talos_kubernetes_version}"
+  talos_version      = var.talos_version
+}
+
+resource "talos_machine_configuration_apply" "machine_config_worker" {
+  for_each = toset(local.node_ips_workers)
+
+  depends_on                  = [proxmox_virtual_environment_vm.talos]
+  client_configuration        = talos_machine_secrets.machine_secrets.client_configuration
+  machine_configuration_input = data.talos_machine_configuration.machine_config_worker.machine_configuration
+  node                        = each.value
+}
+
+resource "talos_machine_bootstrap" "machine_bootstrap_worker" {
+  for_each = toset(local.node_ips_workers)
+
+  depends_on           = [talos_machine_configuration_apply.machine_config_worker]
+  node                 = each.value
+  client_configuration = talos_machine_secrets.machine_secrets.client_configuration
+  endpoint             = var.talos_cluster_endpoint
+}
+

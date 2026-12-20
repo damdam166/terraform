@@ -250,6 +250,23 @@ module "talos" {
   # initialization_user_account_username = var.initialization_user_account_username
   # initialization_user_account_keys = var.initialization_user_account_keys
 
+  talos_cluster_name       = "MyCoolCluster"
+  talos_kubernetes_version = "1.35.2"
+  talos_cluster_endpoint   = "10.10.0.11/16"
+
+  talos_node_ips_control_plane = [
+    "10.10.0.11/16",
+    "10.10.0.12/16",
+    "10.10.0.13/16",
+  ]
+
+  talos_node_ips_workers = [
+    "10.10.0.14/16",
+    "10.10.0.15/16",
+    "10.10.0.16/16",
+    "10.10.0.17/16",
+  ]
+
   nodes = [
     {
       vm_vm_name                   = "talos-cp1"
