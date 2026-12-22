@@ -170,6 +170,14 @@ data "talos_machine_configuration" "machine_config_control_plane" {
         }
       }
     }),
+
+    yamlencode({
+      cluster = {
+        proxy = {
+          disabled = true
+        }
+      }
+    }),
   ]
 
   kubernetes_version = "v${var.talos_kubernetes_version}"
@@ -223,6 +231,16 @@ data "talos_machine_configuration" "machine_config_worker" {
         install = {
           disk  = "/dev/vda" # virtio0 disk
           image = "factory.talos.dev/installer/${var.talos_image_factory_id}:v${var.talos_version}"
+        }
+      }
+    }),
+
+    yamlencode({
+      cluster = {
+        network = {
+          cni = {
+            name = "none"
+          }
         }
       }
     }),
