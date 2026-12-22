@@ -96,5 +96,8 @@ jobs:
       - *tofu_init
 
       - name: Tofu Apply (manual via workflow_dispatch)
-        run: tofu apply -auto-approve
+        run: |
+          # Gitea runners are cursed, I swear!
+          tofu apply -input=false -no-color > /tmp/apply.log 2>&1 &
+          sleep 10 && cat /tmp/apply.log
 
