@@ -24,7 +24,9 @@ mkdir -p ~/.kube
 tofu output -raw kubeconfig > ~/.kube/config
 
 CILIUM_CONFIG_PATH=./modules/talos/cilium/cilium_config.yaml \
-    ./modules/talos/scripts/install_cillium.sh
+CLUSTER_ENDPOINT_IP=10.20.0.10 \
+CLUSTER_ENDPOINT_PORT=6443 \
+    ./modules/talos/scripts/install_cilium.sh
 ```
 
 ### EOF
