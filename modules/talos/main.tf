@@ -171,6 +171,18 @@ data "talos_machine_configuration" "machine_config_control_plane" {
       }
     }),
 
+    # Disables the Flannel, the default CNI for Talos
+    yamlencode({
+      cluster = {
+        network = {
+          cni = {
+            name = "none"
+          }
+        }
+      }
+    }),
+
+    # Disables kube-proxy, the default proxy service
     yamlencode({
       cluster = {
         proxy = {
@@ -235,6 +247,18 @@ data "talos_machine_configuration" "machine_config_worker" {
       }
     }),
 
+    # Disables the Flannel, the default CNI for Talos
+    yamlencode({
+      cluster = {
+        network = {
+          cni = {
+            name = "none"
+          }
+        }
+      }
+    }),
+
+    # Disables the Flannel, the default CNI for Talos
     yamlencode({
       cluster = {
         network = {
