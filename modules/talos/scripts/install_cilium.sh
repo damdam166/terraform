@@ -32,7 +32,6 @@ helm install cilium cilium/cilium \
   --set securityContext.privileged=true \
   --set crds.enabled=true
 
-# edit: It is done by the ArgoCD repository now.
 # Configure Cilium, especially enabling load balancing.
-# kubectl apply -f ${CILIUM_CONFIG_PATH}
+kubectl apply -f ${CILIUM_CONFIG_PATH}
 
