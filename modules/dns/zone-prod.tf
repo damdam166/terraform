@@ -57,13 +57,13 @@ resource "bind9_record" "prod_a_records" {
 # -----------------------------------------------------------------------------
 
 resource "bind9_record" "service_cnames_prod" {
-  for_each = toset(var.bind9_zone_prod_cname_records)
+  for_each = var.bind9_zone_prod_cname_records
 
   zone    = bind9_zone.prod_c4pt41nr3x_xyz_lan.name
   name    = each.key
   type    = "CNAME"
   ttl     = 300
-  records = ["prod.c4pt41nr3x.xyz."]
+  records = [each.value]
 }
 
 # -----------------------------------------------------------------------------

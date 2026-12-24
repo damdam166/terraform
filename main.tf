@@ -171,7 +171,7 @@ module "dns-app01" {
   }
 
   # mgmt.c4pt41nr3x.xyz.
-  bind9_zone_mgmt_cname_records = []
+  bind9_zone_mgmt_cname_records = {}
 
   # local.c4pt41nr3x.xyz.
   bind9_zone_lan_a_records = {
@@ -185,35 +185,35 @@ module "dns-app01" {
   }
 
   # local.c4pt41nr3x.xyz.
-  bind9_zone_lan_cname_records = [
-    "frontpage.server",
-    "music.server",
-    "movies.server",
-    "stats.server",
-    "vaultwarden.server",
-    "qbittorrent.server",
-    "kanboard.server",
-    "overleaf.server",
-    "libreoffice.server",
-    "yopass.server",
-    "plex.server",
-    "homeassistant.server",
-    "pingvin.server",
-    "microbin.server",
-    "heimdall.server",
-    "homepage.server",
-    "wireguard.server",
-    "flaresolverr.server",
-    "jackett.server",
-    "image.server",
-    "traefik.server",
-    "navidrome.server",
-    "blog.server",
-    "umami.server",
-    "miniflux.server",
-    "gitea.server",
-    "registry.server",
-  ]
+  bind9_zone_lan_cname_records = {
+    "frontpage.server" = "server.local.c4pt41nr3x.xyz."
+    "music.server" = "server.local.c4pt41nr3x.xyz."
+    "movies.server" = "server.local.c4pt41nr3x.xyz."
+    "stats.server" = "server.local.c4pt41nr3x.xyz."
+    "vaultwarden.server" = "server.local.c4pt41nr3x.xyz."
+    "qbittorrent.server" = "server.local.c4pt41nr3x.xyz."
+    "kanboard.server" = "server.local.c4pt41nr3x.xyz."
+    "overleaf.server" = "server.local.c4pt41nr3x.xyz."
+    "libreoffice.server" = "server.local.c4pt41nr3x.xyz."
+    "yopass.server" = "server.local.c4pt41nr3x.xyz."
+    "plex.server" = "server.local.c4pt41nr3x.xyz."
+    "homeassistant.server" = "server.local.c4pt41nr3x.xyz."
+    "pingvin.server" = "server.local.c4pt41nr3x.xyz."
+    "microbin.server" = "server.local.c4pt41nr3x.xyz."
+    "heimdall.server" = "server.local.c4pt41nr3x.xyz."
+    "homepage.server" = "server.local.c4pt41nr3x.xyz."
+    "wireguard.server" = "server.local.c4pt41nr3x.xyz."
+    "flaresolverr.server" = "server.local.c4pt41nr3x.xyz."
+    "jackett.server" = "server.local.c4pt41nr3x.xyz."
+    "image.server" = "server.local.c4pt41nr3x.xyz."
+    "traefik.server" = "server.local.c4pt41nr3x.xyz."
+    "navidrome.server" = "server.local.c4pt41nr3x.xyz."
+    "blog.server" = "server.local.c4pt41nr3x.xyz."
+    "umami.server" = "server.local.c4pt41nr3x.xyz."
+    "miniflux.server" = "server.local.c4pt41nr3x.xyz."
+    "gitea.server" = "server.local.c4pt41nr3x.xyz."
+    "registry.server" = "server.local.c4pt41nr3x.xyz."
+  }
 
   # prod.c4pt41nr3x.xyz.
   bind9_zone_prod_a_records = {
@@ -226,10 +226,14 @@ module "dns-app01" {
     "talos-cp6"   = "10.20.0.16"
     "talos-cp7"   = "10.20.0.17"
     # "talos-cp8"   = "10.20.0.18"
+    "k8s-traefik-ingress" = "10.20.10.20"
   }
 
   # prod.c4pt41nr3x.xyz.
-  bind9_zone_prod_cname_records = []
+  bind9_zone_prod_cname_records = {
+    "traefik" = "k8s-traefik-ingress.prod.c4pt41nr3x.xyz."
+    "nginx" = "k8s-traefik-ingress.prod.c4pt41nr3x.xyz."
+  }
 }
 
 # ------------------------------------------------------------
