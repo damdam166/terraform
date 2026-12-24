@@ -226,7 +226,7 @@ module "dns-app01" {
     "talos-cp6"   = "10.20.0.16"
     "talos-cp7"   = "10.20.0.17"
     # "talos-cp8"   = "10.20.0.18"
-    "k8s-traefik-ingress" = "10.20.10.20"
+    "k8s-traefik-ingress" = "10.20.1.20"
   }
 
   # prod.c4pt41nr3x.xyz.
