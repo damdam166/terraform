@@ -216,6 +216,7 @@ module "dns-app01" {
     "infisical.server" = "server.local.c4pt41nr3x.xyz."
     "openbao.server" = "server.local.c4pt41nr3x.xyz."
     "keycloak.server" = "server.local.c4pt41nr3x.xyz."
+    "auth.server" = "server.local.c4pt41nr3x.xyz."
   }
 
   # prod.c4pt41nr3x.xyz.
