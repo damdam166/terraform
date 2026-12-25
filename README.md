@@ -7,7 +7,8 @@ Infrastructure as Code of my homelab.
 - Tool: Opentofu (open fork of Terraform. Hashicorp changed the license...)
 - Backend: gitea, using an encrypted Terraform package registry for the state
 - Gitops: gitea workflows with gitea actions and ArgoCD for the (see next one)
-- Kubernetes cluster: Talos with Cilium as a CNI.
+- Kubernetes cluster: Talos with Cilium as a CNI
+- Identity Provider: Keycloak the goat (but selfhosted somewhere else)
 
 ## Why Opentofu is cool
 
