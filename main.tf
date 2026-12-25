@@ -213,6 +213,7 @@ module "dns-app01" {
     "miniflux.server" = "server.local.c4pt41nr3x.xyz."
     "gitea.server" = "server.local.c4pt41nr3x.xyz."
     "registry.server" = "server.local.c4pt41nr3x.xyz."
+    "infisical.server" = "server.local.c4pt41nr3x.xyz."
   }
 
   # prod.c4pt41nr3x.xyz.
@@ -232,7 +233,7 @@ module "dns-app01" {
   # prod.c4pt41nr3x.xyz.
   bind9_zone_prod_cname_records = {
     "traefik" = "k8s-traefik-ingress.prod.c4pt41nr3x.xyz."
-    "nginx" = "k8s-traefik-ingress.prod.c4pt41nr3x.xyz."
+    "demo-nginx" = "k8s-traefik-ingress.prod.c4pt41nr3x.xyz."
   }
 }
 
