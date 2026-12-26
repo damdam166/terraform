@@ -57,28 +57,28 @@ module "misc" {
       # vm_user_account_keys     = []
     },
 
-    # {
-    #   vm_vm_name           = "minecraft"
-    #   vm_node_name         = "pve-03"
-    #   vm_vm_id             = 502
-    #   vm_template_vm_id    = 501
-    #   vm_clone_full        = true
-    #   vm_cpu_cores         = 6
-    #   vm_cpu_type          = "x86-64-v2-AES"
-    #   vm_memory_dedicated  = 14000
-    #   vm_disk_datastore_id = "pve-03-main-zfs"
-    #   vm_disk_interface    = "virtio0"
-    #   vm_disk_size         = 20
-    #   vm_network_bridge    = "vmbr0"
-    #   vm_network_vlan_tag  = 10
-    #   vm_agent_enabled     = true
-    #   vm_agent_timeout     = "10m"
-    #   vm_ipv4_address      = "10.10.0.42/16"
-    #   vm_ip_gateway        = "10.10.0.1"
-    #   vm_dns_servers       = ["10.50.0.1", "1.1.1.1"]
-    #   # vm_user_account_username = "admin"
-    #   # vm_user_account_keys     = []
-    # },
+    {
+      vm_vm_name           = "minecraft"
+      vm_node_name         = "pve-03"
+      vm_vm_id             = 502
+      vm_template_vm_id    = 501
+      vm_clone_full        = true
+      vm_cpu_cores         = 6
+      vm_cpu_type          = "x86-64-v2-AES"
+      vm_memory_dedicated  = 14000
+      vm_disk_datastore_id = "pve-03-main-zfs"
+      vm_disk_interface    = "virtio0"
+      vm_disk_size         = 20
+      vm_network_bridge    = "vmbr0"
+      vm_network_vlan_tag  = 10
+      vm_agent_enabled     = true
+      vm_agent_timeout     = "10m"
+      vm_ipv4_address      = "10.10.0.42/16"
+      vm_ip_gateway        = "10.10.0.1"
+      vm_dns_servers       = ["10.50.0.1", "1.1.1.1"]
+      # vm_user_account_username = "admin"
+      # vm_user_account_keys     = []
+    },
 
 
     {
