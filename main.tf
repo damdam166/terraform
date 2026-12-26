@@ -68,7 +68,7 @@ module "misc" {
       vm_memory_dedicated  = 14000
       vm_disk_datastore_id = "pve-03-main-zfs"
       vm_disk_interface    = "virtio0"
-      vm_disk_size         = 20
+      vm_disk_size         = 40
       vm_network_bridge    = "vmbr0"
       vm_network_vlan_tag  = 10
       vm_agent_enabled     = true
